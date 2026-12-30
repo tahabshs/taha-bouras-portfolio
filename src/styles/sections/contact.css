@@ -1,0 +1,211 @@
+.contact {
+  color: var(--ink);
+}
+.contact__walk {
+  position: relative;
+}
+.contact__greeting {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 150svh;
+  padding: 0 var(--gutter) 6svh;
+}
+.contact__title {
+  max-width: 9em;
+  font-size: min(7.6vw, 14svh);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: var(--chalk);
+}
+.contact__or,
+.contact__clock {
+  margin-top: 14px;
+  font-size: var(--text-lead);
+  font-weight: 700;
+  color: var(--chalk);
+}
+
+.contact__desk {
+  display: grid;
+  grid-template-columns: minmax(0, 47rem) minmax(0, 1fr);
+  align-items: end;
+  gap: 5vw;
+  padding: 10svh var(--gutter) 14svh;
+}
+.letter {
+  position: relative;
+  padding: clamp(28px, 4.4vw, 68px);
+  background: var(--chalk);
+  box-shadow: 0 2px 0 #04100f22, 0 40px 70px rgb(80 20 8 / 0.35);
+  rotate: -1.2deg;
+}
+.letter__dear {
+  margin-bottom: 0.7em;
+  font: 400 clamp(1.9rem, 4vw, 3.4rem) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.letter__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6em;
+  margin-top: 14px;
+  font-size: var(--text-lead);
+  font-weight: 700;
+}
+.letter input,
+.letter textarea {
+  flex: 1 1 11em;
+  min-width: 0;
+  padding: 6px 2px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 500;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.letter textarea {
+  flex-basis: 100%;
+  field-sizing: content;
+  min-height: 5.4em;
+  max-height: 14em;
+  line-height: 1.8;
+  resize: none;
+  border-bottom: 0;
+  padding-top: 0;
+  background: repeating-linear-gradient(transparent 0 calc(1.8em - 2px), var(--ink) calc(1.8em - 2px) 1.8em) local;
+}
+.letter ::placeholder {
+  color: #4d6460;
+  opacity: 1;
+}
+.letter input:focus-visible,
+.letter textarea:focus-visible {
+  outline: none;
+  background-color: #ffbe3d3d;
+  box-shadow: inset 0 -3px var(--zellige);
+}
+.letter [aria-invalid] {
+  border-color: #b3261e;
+}
+.letter__error {
+  flex-basis: 100%;
+  padding-top: 4px;
+  font-size: 1rem;
+  color: #a11d16;
+}
+.letter__send {
+  margin-top: 26px;
+}
+.letter__failed {
+  margin-top: 16px;
+  font-weight: 700;
+  color: #a11d16;
+}
+.seal {
+  position: absolute;
+  top: clamp(16px, 2.6vw, 40px);
+  right: clamp(16px, 2.6vw, 40px);
+  width: clamp(76px, 10vw, 138px);
+  color: var(--clay-dark);
+}
+.seal__name {
+  fill: var(--chalk);
+}
+.letter--sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 14px;
+  min-height: min(560px, 80svh);
+  font-size: var(--text-lead);
+  line-height: 1.3;
+}
+.letter__thanks {
+  font: 400 clamp(2.2rem, 5vw, 4.4rem) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.seal--stamped {
+  width: clamp(150px, 20vw, 260px);
+  rotate: -14deg;
+  animation: stamp 0.55s cubic-bezier(0.6, 0, 0.9, 0.4) backwards;
+}
+@keyframes stamp {
+  0% { opacity: 0; scale: 2.6; }
+  70% { opacity: 1; scale: 0.94; }
+}
+
+.contact__direct {
+  padding: 26px 30px;
+  background: var(--saffron);
+  font-size: 1.125rem;
+  rotate: 1.6deg;
+}
+.contact__email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.contact__email a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.contact__copy {
+  min-height: 34px;
+  padding: 4px 12px;
+  background: var(--ink);
+  color: var(--chalk);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.contact__direct p + p,
+.contact__direct ul {
+  margin-top: 12px;
+}
+.contact__direct ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.footer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 32px;
+  padding: 26px var(--gutter);
+  background: var(--ink);
+  color: var(--moon);
+  font-size: 1rem;
+}
+
+@media (max-width: 960px) {
+  .contact__desk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .contact__title {
+    font-size: min(13.6vw, 12svh);
+  }
+  .letter,
+  .contact__direct {
+    rotate: none;
+  }
+  .contact__direct {
+    justify-self: start;
+  }
+}
+
+html:not(.immersive) .contact {
+  background: #e9b49a url('../../assets/images/dawn.webp') 50% 0 / auto min(110svh, 80vw) no-repeat;
+}
+html:not(.immersive) .contact__greeting {
+  height: min(110svh, 86vw);
+}

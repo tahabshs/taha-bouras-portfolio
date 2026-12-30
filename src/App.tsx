@@ -7,6 +7,7 @@ import { t } from './lib/i18n';
 import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scroll';
 import { About } from './sections/About';
 import { Certificates } from './sections/Certificates';
+import { Contact } from './sections/Contact';
 import { Guitar } from './sections/Guitar';
 import { Hero } from './sections/Hero';
 import { Internship } from './sections/Internship';
@@ -34,6 +35,7 @@ export function App() {
         <Certificates />
         <Guitar />
         <Internship />
+        <Contact />
       </main>
       <Intro />
     </WorldProvider>
