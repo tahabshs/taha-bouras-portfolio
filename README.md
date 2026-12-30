@@ -2,7 +2,7 @@
 
 ![Four Moroccan gates that spell TAHA under a full moon, with a black cat on the third one](public/og.jpg)
 
-A walk from midnight to sunrise through a small Moroccan city. The skills are a piano you can play, the projects are seven doors you can walk through, and the hobbies are six guitar strings. In English and French.
+A walk from midnight to sunrise through a small Moroccan city. The skills are a piano you can play, the projects are seven doors you can walk through, the hobbies are six guitar strings, and the books stand on a shelf you can take them from. In English and French.
 
 Built with React, TypeScript, Three.js, GSAP and Lenis. Every 3D model, texture and sound is made in code.
 
@@ -32,10 +32,13 @@ All the words are in `src/content`. Most texts come in pairs, `en` and `fr`: cha
 | `projects.ts` | one entry per door |
 | `certificates.ts` | the certificates and their PDFs |
 | `strings.ts` | the six guitar strings and the chords |
+| `evening.ts` | chess, music, anime and games |
+| `books.ts` | the library: every book, its cover and what is said about it |
 
-- **Internship dates:** fill in `internship.dates` in `site.ts`. When you have found one, set `open: false` and every mention disappears.
+- **Internship:** the sentence about dates is `internship.dates` in `site.ts`. When you have found one, set `open: false` and every mention disappears.
 - **New project:** add an entry to `projects.ts` and its pictures to `src/assets/images/projects`. Without a `door` picture the door stays ajar.
-- **New certificate:** put the PDF in `public/certificates`, a picture of it in `src/assets/images/certificates`, and add an entry to `certificates.ts`.
+- **New certificate:** put the PDF in `public/certificates`, a picture of it in `src/assets/images/certificates`, and add an entry to `certificates.ts`. An entry without a `date` shows a sealed envelope: earned, but the paper has not arrived. When it does, add the files and the `date`.
+- **Finished a book:** in `books.ts`, change its `shelf` from `next` to `read`.
 - **New CV:** replace `public/Taha-Bouras-CV.pdf`.
 - **Once the site is online:** in `index.html` and `fr/index.html`, change `og:image` to the full address of `og.jpg`, so shared links show the picture.
 
