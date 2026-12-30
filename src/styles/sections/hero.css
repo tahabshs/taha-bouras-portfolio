@@ -1,0 +1,143 @@
+.hero__walk {
+  height: 440svh;
+}
+.hero__opening {
+  position: absolute;
+  inset: auto var(--gutter) clamp(24px, 4.5svh, 52px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.hero__name {
+  font-size: min(11.5vw, 23svh);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+}
+/* The gates already spell the first name. */
+.hero__first {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.hero__side {
+  max-width: 25rem;
+}
+.hero__role {
+  font-size: var(--text-lead);
+  line-height: 1.25;
+  font-weight: 700;
+  text-shadow: 0 0 24px var(--night);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.hero__name,
+.hero__side {
+  transition: opacity 1.2s, translate 1.4s var(--ease-out);
+}
+.asleep .hero__name {
+  opacity: 0;
+  translate: 0 60%;
+}
+.asleep .hero__side {
+  opacity: 0;
+  translate: 0 40px;
+  transition-delay: 0.15s;
+}
+
+/* Sits inside the bright doorway of the last letter; bind position comes from the 3D scene. */
+.hero__cue {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  transition: opacity 0.4s;
+}
+.hero__cue span {
+  position: absolute;
+  translate: -50% -50%;
+  width: 3.9em;
+  min-width: min-content;
+  text-align: center;
+}
+.asleep .hero__cue {
+  visibility: hidden;
+}
+.hero__cue i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 8px auto 0;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 45deg;
+  animation: nudge 1.6s ease-in-out infinite;
+}
+@keyframes nudge {
+  50% { translate: 0 6px; }
+}
+
+.hero__line {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 5svh;
+  max-width: 16em;
+  font: 400 min(4.7vw, 8.4svh) / 1.04 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+/* Written in the light of the doorway itself. */
+.hero__line--door {
+  right: var(--gutter);
+  bottom: 28svh;
+  max-width: none;
+  color: var(--ink);
+  text-align: center;
+}
+.hero__line--door span {
+  display: block;
+}
+.immersive .hero__line {
+  visibility: hidden;
+}
+
+@media (max-aspect-ratio: 85/100) {
+  .hero__walk {
+    height: 380svh;
+  }
+  .hero__opening {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .hero__name {
+    font-size: min(21vw, 17svh);
+  }
+  .hero__line {
+    font-size: min(10.4vw, 7svh);
+    bottom: 7svh;
+  }
+  .hero__line--door {
+    bottom: 42svh;
+    font-size: min(9.4vw, 7svh);
+  }
+}
+
+/* Simple page: a still picture of the same scene. */
+html:not(.immersive) .hero {
+  background: var(--night) url('../../assets/images/night.webp') 50% 30% / cover no-repeat;
+}
+html:not(.immersive) .hero__walk {
+  height: auto;
+}
+html:not(.immersive) .hero__cue,
+html:not(.immersive) .hero__line {
+  display: none;
+}

@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 import { Header } from './components/Header';
+import { Intro } from './components/Intro';
 import { WorldProvider } from './components/WorldProvider';
 import { startMagnets, startReveals } from './lib/effects';
 import { t } from './lib/i18n';
 import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scroll';
+import { Hero } from './sections/Hero';
 
 export function App() {
   useEffect(() => {
@@ -17,7 +19,9 @@ export function App() {
       <a className="button skip" href="#about">{t({ en: 'Skip to the content', fr: 'Aller au contenu' })}</a>
       <Header />
       <main>
+        <Hero />
       </main>
+      <Intro />
     </WorldProvider>
   );
 }
