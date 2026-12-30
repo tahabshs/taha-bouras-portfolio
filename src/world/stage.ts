@@ -1,5 +1,5 @@
 import {
-  Color, HalfFloatType, NoToneMapping, Vector2, WebGLRenderer, WebGLRenderTarget, type Object3D, type PerspectiveCamera, type Scene,
+  Color, HalfFloatType, Mesh, NoToneMapping, Texture, Vector2, WebGLRenderer, WebGLRenderTarget, type Object3D, type PerspectiveCamera, type Scene,
 } from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -67,6 +67,9 @@ const gradeShader = {
     }
   `,
 };
+
+/** Lets the browser draw a frame between two pieces of heavy work. */
+export const breathe = () => new Promise<void>((resolve) => window.setTimeout(resolve, 14));
 
 /** One canvas behind the page. It draws whichever scene the visitor is standing in. */
 export class Stage {
@@ -146,22 +149,60 @@ export class Stage {
     const compiled = this.renderer.compileAsync(scene.scene, scene.camera);
     this.renderer.setRenderTarget(null);
     await compiled;
-    this.rehearse(scene);
+    await this.upload(scene.scene);
+    await this.rehearse(scene);
   }
 
-  /** Draws one complete frame that nobody sees. */
-  private rehearse(scene: StageScene): void {
+  /** Sends the textures to the graphics card one by one, so no single frame has to wait for all of them. */
+  private async upload(scene: Scene): Promise<void> {
+    const textures = new Set<Texture>();
+    scene.traverse((object) => {
+      if (!(object instanceof Mesh)) return;
+      for (const material of [object.material].flat()) {
+        for (const value of Object.values(material)) if (value instanceof Texture && value.image) textures.add(value);
+      }
+    });
+    for (const texture of textures) {
+      this.renderer.initTexture(texture);
+      await breathe();
+    }
+  }
+
+  /**
+   * Draws the scene once where nobody sees it. The graphics driver finishes a shader on its
+   * first use, so the objects take turns: a few per frame, and more when they turn out cheap.
+   */
+  private async rehearse({ scene, camera }: StageScene): Promise<void> {
     const culled: Object3D[] = [];
     const hidden: Object3D[] = [];
-    scene.scene.traverse((object) => {
+    const actors: Array<{ object: Object3D; mask: number }> = [];
+    scene.traverse((object) => {
       if (object.frustumCulled) culled.push(object);
       if (!object.visible) hidden.push(object);
+      if ('material' in object) actors.push({ object, mask: object.layers.mask });
     });
     culled.forEach((object) => (object.frustumCulled = false));
     hidden.forEach((object) => (object.visible = true));
+    actors.forEach(({ object }) => (object.layers.mask = 0));
+
+    let count = 1;
+    for (let i = 0; i < actors.length; ) {
+      const turn = actors.slice(i, i + count);
+      i += count;
+      const begin = performance.now();
+      turn.forEach(({ object, mask }) => (object.layers.mask = mask));
+      this.renderer.setRenderTarget(this.composer.renderTarget1);
+      this.renderer.render(scene, camera);
+      this.renderer.setRenderTarget(null);
+      turn.forEach(({ object }) => (object.layers.mask = 0));
+      count = performance.now() - begin < 7 ? Math.min(count * 2, 32) : 1;
+      await breathe();
+    }
+
+    actors.forEach(({ object, mask }) => (object.layers.mask = mask));
     const { scene: activeScene, camera: activeCamera } = this.renderPass;
-    this.renderPass.scene = scene.scene;
-    this.renderPass.camera = scene.camera;
+    this.renderPass.scene = scene;
+    this.renderPass.camera = camera;
     this.composer.renderToScreen = false;
     this.composer.render(0);
     this.composer.renderToScreen = true;
@@ -186,7 +227,8 @@ export class Stage {
     this.frameId = requestAnimationFrame(this.loop);
     const elapsed = now - this.last;
     this.last = now;
-    this.tick(Math.min(elapsed / 1000, 0.05));
+    // The first frame can carry a time from before `start`, and time must not run backwards.
+    this.tick(Math.min(Math.max(elapsed, 0) / 1000, 0.05));
     this.adapt(elapsed);
   };
 
