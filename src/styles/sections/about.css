@@ -1,0 +1,257 @@
+.about {
+  position: relative;
+  overflow-x: clip;
+  background: var(--powder);
+  color: var(--ink);
+}
+.about__meet {
+  --frame: min(28vw, 45svh);
+  position: relative;
+  height: max(100svh, 600px);
+}
+.about__title {
+  font-size: min(11.5vw, 23svh);
+  letter-spacing: -0.035em;
+}
+.about__hi,
+.about__taha {
+  position: absolute;
+  white-space: nowrap;
+  will-change: transform;
+}
+.about__hi {
+  top: 15svh;
+  left: var(--gutter);
+}
+.about__taha {
+  top: 44svh;
+  right: var(--gutter);
+  font-size: 0.98em;
+  color: var(--clay-dark);
+}
+
+.about__figure {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--frame);
+  translate: -50% 0;
+}
+.about__arch {
+  width: 111.2%;
+  margin-left: -5.6%;
+  fill: var(--clay);
+}
+/* Cuts the shoulders at the sides of the arch and lets the hair out at the top. */
+.about__crop {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--frame) * 2);
+}
+.about__photo {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: 124%;
+  max-width: none;
+  height: auto;
+  margin-left: -61%;
+  transform-origin: 50% 100%;
+}
+.cat--portrait {
+  --hidden: 100%;
+  --peek: 8%;
+  right: -29%;
+  bottom: 0;
+  z-index: 1;
+  width: 32%;
+  overflow: clip;
+  overflow-clip-margin: 0;
+}
+
+.about__left,
+.about__right {
+  position: absolute;
+  bottom: 9svh;
+  width: min(23vw, 21rem);
+}
+.about__left {
+  left: var(--gutter);
+}
+.about__right {
+  right: var(--gutter);
+}
+
+.about__statement {
+  max-width: 15.5em;
+  margin: 24svh auto 22svh;
+  padding-inline: var(--gutter);
+  font-size: clamp(2rem, 5.1vw, 5rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+.about__also {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 6vw;
+  margin-bottom: 12svh;
+  padding-inline: var(--gutter);
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* A row of arches, one for every step. The last one is still empty. */
+.about__path {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), 1fr);
+  gap: clamp(8px, 1.4vw, 24px);
+  padding: 0 var(--gutter);
+  border-bottom: 4px solid var(--ink);
+}
+.step {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  text-decoration: none;
+  aspect-ratio: 100 / 176;
+  padding-bottom: 14%;
+}
+.step__arch {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  fill: var(--arch);
+  transform-origin: 50% 100%;
+  transition: transform 0.6s var(--ease-out);
+}
+@media (hover: hover) {
+  .step:hover .step__arch {
+    transform: scaleY(1.05);
+  }
+}
+.about__path li:nth-child(1) { --arch: var(--night); --order: 0; color: var(--chalk); }
+.about__path li:nth-child(2) { --arch: var(--clay); --order: 1; }
+.about__path li:nth-child(3) { --arch: var(--zellige); --order: 2; color: var(--chalk); }
+.about__path li:nth-child(4) { --arch: var(--clay-dark); --order: 3; color: var(--chalk); }
+.about__path li:nth-child(5) { --arch: var(--saffron); --order: 4; }
+.step > :not(svg) {
+  position: relative;
+}
+.step__when {
+  font: 400 calc(104cqw / max(var(--chars), 2.4)) / 1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.step strong {
+  max-width: 88cqw;
+  margin-top: 0.5em;
+  font-size: clamp(1rem, 8.6cqw, 1.5rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.step__note {
+  min-height: 3.75em;
+  max-width: 80cqw;
+  margin-top: 0.4em;
+  font-size: clamp(0.875rem, 6.4cqw, 1.125rem);
+  line-height: 1.25;
+}
+a.step strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .about__meet {
+    --frame: min(60vw, 40svh);
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: calc(var(--header) + 14px) var(--gutter) 0;
+  }
+  .about__title {
+    display: flex;
+    flex-direction: column;
+    font-size: 18vw;
+  }
+  .about__hi,
+  .about__taha {
+    position: static;
+  }
+  .about__taha {
+    align-self: flex-end;
+    font-size: 1.3em;
+    line-height: 0.9;
+  }
+  .about__figure {
+    order: 3;
+    position: relative;
+    margin-top: 23vw;
+  }
+  .about__left,
+  .about__right {
+    position: static;
+    width: auto;
+    max-width: 24rem;
+  }
+  .about__left {
+    order: 1;
+    margin-top: 26px;
+  }
+  .about__right {
+    order: 2;
+    margin-top: 10px;
+  }
+  .about__statement {
+    margin-block: 16svh;
+  }
+  .about__also {
+    grid-template-columns: 1fr;
+  }
+  .about__path {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
+  }
+  .about__path li {
+    border-bottom: 4px solid var(--ink);
+  }
+  /* An odd last arch stands in the middle, on the ground line. */
+  .about__path li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 4px);
+    border: 0;
+  }
+}
+@media (min-width: 701px) and (max-aspect-ratio: 85/100) {
+  .about__meet {
+    --frame: 44vw;
+    height: 88svh;
+  }
+  .about__title {
+    font-size: 15vw;
+  }
+  .about__hi {
+    top: 10svh;
+  }
+  .about__taha {
+    top: 22svh;
+  }
+  .about__left,
+  .about__right {
+    bottom: 5svh;
+  }
+  .about__right {
+    bottom: 14svh;
+  }
+  .about__path {
+    gap: 10px;
+  }
+}

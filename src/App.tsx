@@ -5,6 +5,7 @@ import { WorldProvider } from './components/WorldProvider';
 import { startMagnets, startReveals } from './lib/effects';
 import { t } from './lib/i18n';
 import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scroll';
+import { About } from './sections/About';
 import { Hero } from './sections/Hero';
 
 export function App() {
@@ -20,6 +21,7 @@ export function App() {
       <Header />
       <main>
         <Hero />
+        <About />
       </main>
       <Intro />
     </WorldProvider>
