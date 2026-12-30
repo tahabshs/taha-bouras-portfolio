@@ -68,7 +68,7 @@
   pointer-events: none;
 }
 .certificates__list h3 {
-  font-size: min(2.05vw, 4.4svh);
+  font-size: min(2.05vw, 4.4svh, 68vw / var(--chars));
   line-height: 1.12;
 }
 .certificates__list button {
@@ -112,7 +112,7 @@
   rotate: var(--tilt);
   transition: translate 0.9s var(--ease-out), rotate 0.9s var(--ease-out), scale 0.9s var(--ease-out);
 }
-.paper img {
+.paper :is(img, .envelope) {
   width: 100%;
   height: auto;
   box-shadow: 0 2px 3px rgb(4 16 15 / 0.35), 0 18px 44px rgb(4 16 15 / 0.3);
