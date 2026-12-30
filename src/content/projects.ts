@@ -36,12 +36,12 @@ export const projects: Project[] = [
       en: 'A surf house near Agadir. Guests see waves, the team sees who arrives on Tuesday.',
       fr: 'Une surf house près d’Agadir. Les clients voient des vagues, l’équipe voit qui arrive mardi.',
     },
-    kind: { en: 'Website, booking and back office', fr: 'Site, réservation et back-office' },
+    kind: { en: 'Client project: website, booking and back office', fr: 'Projet client : site, réservation et back-office' },
     year: '2026',
     status: { en: 'Built and tested, not open to guests yet', fr: 'Construit et testé, pas encore ouvert aux clients' },
     about: {
-      en: 'My biggest project so far. Behind the ocean video there is a complete booking system: rooms, prices, payments, arrivals, housekeeping and a team with different access rights. In English, French and Arabic.',
-      fr: 'Mon plus gros projet à ce jour. Derrière la vidéo de l’océan, il y a un vrai système de réservation : chambres, prix, paiements, arrivées, ménage et une équipe avec des droits différents. En français, en anglais et en arabe.',
+      en: 'My biggest project so far, for a real client. Behind the ocean video there is a complete booking system: rooms, prices, payments, arrivals, housekeeping and a team with different access rights. In English, French and Arabic.',
+      fr: 'Mon plus gros projet à ce jour, pour un vrai client. Derrière la vidéo de l’océan, il y a un vrai système de réservation : chambres, prix, paiements, arrivées, ménage et une équipe avec des droits différents. En français, en anglais et en arabe.',
     },
     did: {
       en: ['A 3D scene of a surfboard that follows the scroll', 'Online booking with a calendar and live prices', 'A back office for the team, with roles and activity history', '111 server tests and 31 browser tests, so I can sleep'],

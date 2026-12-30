@@ -13,7 +13,6 @@ export interface Skill {
 }
 
 const HERE: Text = { en: 'Also: the page you are on.', fr: 'Et aussi : la page que vous regardez.' };
-const AT_SCHOOL: Text = { en: 'In the toolbox, waiting for its first public project.', fr: 'Dans la boîte à outils, en attente d’un premier projet public.' };
 
 /** Fifteen white keys, C to C: what I write code with. */
 export const code: Skill[] = [
@@ -42,10 +41,10 @@ export const tools: Skill[] = [
   { name: 'Git', projects: ['mirava', 'trefellas', 'kri-liya'], certificates: ['git-and-github'] },
   { name: 'GitHub', projects: ['mirava', 'trefellas', 'kri-liya'], certificates: ['git-and-github'] },
   { name: 'Linux', projects: ['mirava'], certificates: [] },
-  { name: 'Postman', projects: [], certificates: [], note: AT_SCHOOL },
+  { name: 'Postman', projects: [], certificates: [], note: { en: 'Self-taught. I ask the server questions, it answers in numbers.', fr: 'Appris seul. Je pose des questions au serveur, il répond en chiffres.' } },
   { name: 'VS Code', projects: [], certificates: [], note: { en: 'Where all of this gets typed.', fr: 'C’est là que tout ça s’écrit.' } },
-  { name: 'Figma', projects: [], certificates: [], note: AT_SCHOOL },
-  { name: 'Supabase', projects: [], certificates: [], note: AT_SCHOOL },
+  { name: 'Figma', projects: [], certificates: [], note: { en: 'Self-taught. Moving a box here is cheaper than moving it in CSS.', fr: 'Appris seul. Déplacer une boîte ici coûte moins cher qu’en CSS.' } },
+  { name: 'Supabase', projects: [], certificates: [], note: { en: 'Self-taught. A database before the coffee gets cold.', fr: 'Appris seul. Une base de données avant que le café refroidisse.' } },
   { name: 'REST APIs', projects: ['mirava', 'taha-ai'], certificates: [] },
   { name: 'UML', projects: [], certificates: [], note: { en: 'Boxes and arrows, before any code.', fr: 'Des boîtes et des flèches, avant le code.' } },
   { name: 'Jira', projects: ['kri-liya'], certificates: [] },
