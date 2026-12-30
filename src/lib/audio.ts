@@ -89,6 +89,14 @@ class Synth {
     source.stop(at + seconds + 0.02);
   }
 
+  /** A book leaving the shelf. */
+  page(): void {
+    const context = this.start();
+    if (!context) return;
+    this.hiss(context.currentTime, 0.2, 2400, 0.09);
+    this.hiss(context.currentTime + 0.16, 0.12, 4200, 0.05);
+  }
+
   meow(): void {
     const context = this.start();
     if (!context) return;

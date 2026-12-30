@@ -12,6 +12,7 @@ import { Evening } from './sections/Evening';
 import { Guitar } from './sections/Guitar';
 import { Hero } from './sections/Hero';
 import { Internship } from './sections/Internship';
+import { Library } from './sections/Library';
 import { Projects } from './sections/Projects';
 import { Skills } from './sections/Skills';
 import { Studio } from './sections/Studio';
@@ -36,6 +37,7 @@ export function App() {
         <Certificates />
         <Guitar />
         <Evening />
+        <Library />
         <Internship />
         <Contact />
       </main>

@@ -33,6 +33,11 @@ export const guitarWalk: Walk = { from: 0.14, to: 0.8 };
 export const stringAt = (progress: number, count: number): number => nthAt(guitarWalk, progress, count);
 export const guitarOverview = (progress: number) => smooth(progress, 0.82, 0.94);
 
+/** And for the library: the whole bookcase, one book after the other, then any book you like. */
+export const libraryWalk: Walk = { from: 0.13, to: 0.82 };
+export const bookAt = (progress: number, count: number): number => nthAt(libraryWalk, progress, count);
+export const libraryOverview = (progress: number) => smooth(progress, 0.84, 0.94);
+
 /**
  * Where the visitor stands in the street. Position 0 is the painted title,
  * position 1 is the first door. The walk slows down at every stop.

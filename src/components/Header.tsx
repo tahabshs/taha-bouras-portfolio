@@ -12,6 +12,7 @@ const links: Array<{ id: string; from?: string; label: Text }> = [
   { id: 'projects', from: 'studio', label: { en: 'Projects', fr: 'Projets' } },
   { id: 'certificates', label: { en: 'Certificates', fr: 'Certificats' } },
   { id: 'guitar', label: { en: 'Guitar', fr: 'Guitare' } },
+  { id: 'library', label: { en: 'Library', fr: 'Bibliothèque' } },
   { id: 'contact', from: 'internship', label: { en: 'Contact', fr: 'Contact' } },
 ];
 

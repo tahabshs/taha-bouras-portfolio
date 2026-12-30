@@ -1,11 +1,12 @@
 import type Guitar from './guitar';
+import type Library from './library';
 import { Medina } from './medina';
 import type Piano from './piano';
 import { Stage, type StageScene } from './stage';
 import type Street from './street';
 
 /** Scenes that are built after the opening. */
-type LateScene = 'piano' | 'street' | 'guitar';
+type LateScene = 'piano' | 'street' | 'guitar' | 'library';
 export type SceneId = 'hero' | LateScene | 'finale';
 
 const whenIdle = (seconds: number) =>
@@ -26,9 +27,10 @@ export class World {
   piano?: Piano;
   street?: Street;
   guitar?: Guitar;
+  library?: Library;
 
   private current: SceneId | null = null;
-  private readonly progress: Record<SceneId, number> = { hero: 0, piano: 0, street: 0, guitar: 0, finale: 0 };
+  private readonly progress: Record<SceneId, number> = { hero: 0, piano: 0, street: 0, guitar: 0, library: 0, finale: 0 };
   private readonly watchers = new Set<(id: SceneId) => void>();
   private readonly quality = pickQuality();
   private loading?: Promise<void>;
@@ -50,7 +52,7 @@ export class World {
   loadRest(delay: number): Promise<void> {
     this.loading ??= (async () => {
       await Promise.all([document.fonts.load('40px "Dela Gothic One"'), whenIdle(delay)]);
-      const waiting: LateScene[] = ['piano', 'street', 'guitar'];
+      const waiting: LateScene[] = ['piano', 'street', 'guitar', 'library'];
       while (waiting.length > 0) {
         // Whoever jumped ahead gets the scene they are looking at first.
         const wanted = Math.max(0, waiting.findIndex((id) => id === this.current));
@@ -72,9 +74,14 @@ export class World {
       const street = new Street(this.quality);
       await street.hung();
       this.street = await this.warmed(street);
-    } else {
+    } else if (id === 'guitar') {
       const { default: Guitar } = await import('./guitar');
       this.guitar = await this.warmed(new Guitar(this.quality));
+    } else {
+      const { default: Library } = await import('./library');
+      const library = new Library(this.quality);
+      await library.paint();
+      this.library = await this.warmed(library);
     }
   }
 
@@ -84,7 +91,7 @@ export class World {
   }
 
   /** The scene as far as its cat is concerned, or undefined while it loads. */
-  withCat(id: SceneId): Medina | Piano | Street | Guitar | undefined {
+  withCat(id: SceneId): Medina | Piano | Street | Guitar | Library | undefined {
     return id === 'hero' || id === 'finale' ? this.medina : this[id];
   }
 
@@ -137,5 +144,6 @@ export class World {
     this.piano?.dispose();
     this.street?.dispose();
     this.guitar?.dispose();
+    this.library?.dispose();
   }
 }
