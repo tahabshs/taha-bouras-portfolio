@@ -1,8 +1,9 @@
 import { Medina } from './medina';
-import { Stage } from './stage';
+import type Piano from './piano';
+import { Stage, type StageScene } from './stage';
 
 /** Scenes that are built after the opening. */
-type LateScene = never;
+type LateScene = 'piano';
 export type SceneId = 'hero' | LateScene | 'finale';
 
 const whenIdle = (seconds: number) =>
@@ -20,9 +21,10 @@ function pickQuality(): 'high' | 'low' {
 export class World {
   readonly stage: Stage;
   readonly medina: Medina;
+  piano?: Piano;
 
   private current: SceneId | null = null;
-  private readonly progress: Record<SceneId, number> = { hero: 0, finale: 0 };
+  private readonly progress: Record<SceneId, number> = { hero: 0, piano: 0, finale: 0 };
   private readonly watchers = new Set<(id: SceneId) => void>();
   private readonly quality = pickQuality();
   private loading?: Promise<void>;
@@ -44,7 +46,7 @@ export class World {
   loadRest(delay: number): Promise<void> {
     this.loading ??= (async () => {
       await Promise.all([document.fonts.load('40px "Dela Gothic One"'), whenIdle(delay)]);
-      const waiting: LateScene[] = [];
+      const waiting: LateScene[] = ['piano'];
       while (waiting.length > 0) {
         // Whoever jumped ahead gets the scene they are looking at first.
         const wanted = Math.max(0, waiting.findIndex((id) => id === this.current));
@@ -58,11 +60,19 @@ export class World {
   }
 
   private async build(id: LateScene): Promise<void> {
-    throw new Error(`Unknown scene: ${id}`);
+    if (id === 'piano') {
+      const { default: Piano } = await import('./piano');
+      this.piano = await this.warmed(new Piano(this.quality));
+    }
+  }
+
+  private async warmed<T extends StageScene>(scene: T): Promise<T> {
+    await this.stage.warm(scene);
+    return scene;
   }
 
   /** The scene as far as its cat is concerned, or undefined while it loads. */
-  withCat(id: SceneId): Medina | undefined {
+  withCat(id: SceneId): Medina | Piano | undefined {
     return id === 'hero' || id === 'finale' ? this.medina : this[id];
   }
 
@@ -112,5 +122,6 @@ export class World {
   dispose(): void {
     this.stage.dispose();
     this.medina.dispose();
+    this.piano?.dispose();
   }
 }

@@ -7,6 +7,7 @@ import { t } from './lib/i18n';
 import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scroll';
 import { About } from './sections/About';
 import { Hero } from './sections/Hero';
+import { Skills } from './sections/Skills';
 
 export function App() {
   useEffect(() => {
@@ -22,6 +23,7 @@ export function App() {
       <main>
         <Hero />
         <About />
+        <Skills />
       </main>
       <Intro />
     </WorldProvider>

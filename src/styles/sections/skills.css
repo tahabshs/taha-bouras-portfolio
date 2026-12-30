@@ -1,0 +1,219 @@
+.skills__walk {
+  height: 600svh;
+}
+.immersive .skills__intro h2 {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.skills__intro,
+.skills__finale,
+.skills__now {
+  position: absolute;
+  transition: opacity 0.5s, translate 0.8s var(--ease-out), visibility 0s;
+}
+.skills__intro {
+  left: var(--gutter);
+  bottom: 13svh;
+  max-width: 21rem;
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.skills__intro .button {
+  margin-top: 24px;
+}
+.immersive .skills:not(.is-enter) .skills__intro {
+  opacity: 0;
+  translate: -60px 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0.5s;
+}
+
+.skills__now {
+  top: 15svh;
+  left: 50vw;
+  right: var(--gutter);
+  pointer-events: none;
+}
+.immersive .skills:not(.is-walk) .skills__now {
+  opacity: 0;
+}
+.skills__now > div {
+  animation: name-in 0.6s var(--ease-out);
+}
+@keyframes name-in {
+  from { opacity: 0; translate: 40px 0; }
+}
+.skills__name {
+  font: 400 min(6vw, 11svh, 70vw / var(--chars)) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.skills__usage {
+  max-width: 24em;
+  margin-top: 10px;
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.is-front {
+  --light: #7fdbe8;
+}
+.is-server {
+  --light: var(--saffron);
+}
+.is-tool {
+  --light: var(--moon-bright);
+}
+.skills__name,
+.skills__touched[class*='is-'] .skills__prompt {
+  color: var(--light);
+}
+
+.skills__finale {
+  inset: calc(var(--header) + 2svh) var(--gutter) auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: none;
+}
+.skills__prompt {
+  font: 400 min(5vw, 9svh) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.immersive .skills:not(.is-overview) .skills__finale {
+  opacity: 0;
+  translate: 0 -30px;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0.5s;
+}
+.skills.is-overview .skills__finale .button {
+  pointer-events: auto;
+}
+
+/* One list for everybody: labels over the piano, or plain rows on the simple page. */
+.immersive .keys {
+  opacity: 0;
+}
+.immersive .keys li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  pointer-events: none;
+}
+.immersive .is-overview .keys button {
+  pointer-events: auto;
+}
+.immersive .keys button {
+  text-shadow: 0 0 10px var(--night), 0 0 4px var(--night);
+  width: 6.1vw;
+  padding: 4px 0;
+  text-align: center;
+  font-size: clamp(0.75rem, 0.98vw, 1.0625rem);
+  font-weight: 700;
+  line-height: 1.1;
+  translate: -50% -100%;
+}
+.immersive .keys__usage {
+  display: none;
+}
+/* The black keys carry their names in 3D. These buttons only show for keyboard users. */
+.immersive .keys .is-tool button {
+  width: max-content;
+  padding: 6px 12px;
+  background: var(--night);
+  translate: -50% -50%;
+}
+.immersive .keys .is-tool button:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 85/100) {
+  .skills__walk {
+    height: 560svh;
+  }
+  .skills__intro {
+    bottom: 8svh;
+    max-width: none;
+    right: var(--gutter);
+  }
+  .skills__now {
+    inset: auto var(--gutter) 9svh;
+  }
+  .skills__name {
+    font-size: min(10.8vw, 7.6svh, 138vw / var(--chars));
+  }
+  .skills__finale {
+    inset: var(--header) var(--gutter) 3svh;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .skills__prompt {
+    font-size: min(9vw, 5svh);
+  }
+  /* The name stays at the top, the details move down to the button. */
+  .skills__touched {
+    display: contents;
+  }
+  .skills__touched .skills__usage {
+    max-width: none;
+    margin-top: auto;
+    font-size: 1rem;
+    text-shadow: 0 0 12px var(--ink), 0 0 5px var(--ink), 0 0 2px var(--ink);
+  }
+  .skills__touched:has(.for-keys) + .button {
+    margin-top: auto;
+  }
+  .skills__usage {
+    font-size: var(--text-body);
+  }
+  /* Paper labels, as on a beginner's piano: long names reach over the black keys. */
+  .immersive .keys :not(.is-tool) > button {
+    width: max-content;
+    padding: 9px 0;
+    translate: 5px -50%;
+    color: var(--ink);
+    text-shadow: none;
+    font-size: min(3.5vw, 1.75svh);
+    background: linear-gradient(var(--chalk), var(--chalk)) 50% / 100% 1.5em no-repeat;
+    padding-inline: 0.4em;
+  }
+}
+
+html:not(.immersive) .skills {
+  background: var(--night);
+  padding: calc(var(--header) + 40px) var(--gutter) 100px;
+}
+html:not(.immersive) :is(.skills__walk, .skills__intro, .skills__finale) {
+  position: static;
+  height: auto;
+}
+html:not(.immersive) .skills h2 {
+  margin-bottom: 0.3em;
+  font-size: min(15vw, 9rem);
+}
+html:not(.immersive) :is(.skills__now, .skills__touched, .skills__intro .button) {
+  display: none;
+}
+html:not(.immersive) .skills__finale {
+  margin-top: 28px;
+}
+html:not(.immersive) .keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 28px 40px;
+  margin-top: 48px;
+}
+html:not(.immersive) .keys li {
+  padding-bottom: 14px;
+  background: linear-gradient(var(--light), var(--light)) 0 100% / calc(var(--proof) * 100%) 6px no-repeat, linear-gradient(var(--night-lift), var(--night-lift)) 0 100% / 100% 6px no-repeat;
+}
+html:not(.immersive) .keys button {
+  display: block;
+  width: 100%;
+  font: 400 1.6rem / 1.2 var(--font-display);
+  text-align: left;
+}
