@@ -1,0 +1,206 @@
+.certificates {
+  --edge: var(--zellige);
+  position: relative;
+  background: var(--zellige);
+}
+.certificates__tiles {
+  position: absolute;
+  inset: 0;
+  color: var(--chalk);
+  opacity: 0.1;
+  mask-image: linear-gradient(#000 60%, transparent 92%);
+}
+.immersive .certificates__walk {
+  height: calc(100svh + var(--count) * 32svh);
+}
+.certificates__view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 5vw;
+  padding: calc(var(--header) + 1svh) var(--gutter) 5svh;
+}
+.certificates__title {
+  grid-column: 1 / -1;
+  font-size: min(10.6vw, 18svh);
+  letter-spacing: -0.04em;
+  color: var(--saffron);
+}
+
+.certificates__groups {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.certificates__groups button {
+  min-height: 44px;
+  font-size: var(--text-lead);
+  font-weight: 700;
+  background: linear-gradient(var(--saffron), var(--saffron)) 0 84% / 0 3px no-repeat;
+  transition: background-size 0.5s var(--ease-door);
+}
+.certificates__groups button:hover,
+.certificates__groups [aria-pressed='true'] {
+  background-size: 100% 3px;
+}
+
+/* The list turns like a drum: the certificate on top of the pile is always in the middle. */
+.immersive .certificates__list {
+  --row: min(3.3vw, 6.6svh);
+  position: relative;
+  align-self: stretch;
+}
+.immersive .certificates__list li {
+  position: absolute;
+  top: calc(50% - var(--row) * 1.4);
+  left: 0;
+  width: 100%;
+  opacity: var(--fade);
+  transform: translateY(calc((var(--i) - var(--active)) * var(--row)));
+  transition: transform 0.7s var(--ease-out), opacity 0.4s;
+}
+.immersive .certificates__list .is-next {
+  transform: translateY(calc((var(--i) - var(--active)) * var(--row) + 5.6rem));
+}
+.immersive .certificates__list li[style*='--fade: 0;'],
+.immersive .certificates__list li[style*='--fade:0;'] {
+  pointer-events: none;
+}
+.certificates__list h3 {
+  font-size: min(2.05vw, 4.4svh);
+  line-height: 1.12;
+}
+.certificates__list button {
+  padding: 0.2em 0;
+  white-space: nowrap;
+  text-align: left;
+  transition: translate 0.6s var(--ease-out);
+}
+.immersive .certificates__list .is-active button {
+  color: var(--saffron);
+  translate: 0.4em 0;
+}
+.certificates__more {
+  padding-left: min(1vw, 1.9svh);
+  line-height: 1.4;
+}
+.certificates__more .link {
+  display: inline-block;
+  margin-top: 6px;
+}
+.immersive .certificates__list li:not(.is-active) .certificates__more {
+  visibility: hidden;
+}
+
+.pile {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: calc(62svh * 1.3);
+  margin: 5svh auto 0;
+}
+.pile__papers {
+  position: relative;
+  aspect-ratio: 1280 / 930;
+}
+.paper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  rotate: var(--tilt);
+  transition: translate 0.9s var(--ease-out), rotate 0.9s var(--ease-out), scale 0.9s var(--ease-out);
+}
+.paper img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 2px 3px rgb(4 16 15 / 0.35), 0 18px 44px rgb(4 16 15 / 0.3);
+}
+.paper.is-waiting {
+  translate: 34% 130svh;
+  rotate: calc(var(--tilt) + 26deg);
+  scale: 1.16;
+}
+.cat--pile {
+  --hidden: 92%;
+  --peek: -16%;
+  left: 9%;
+  bottom: calc(100% - 34px);
+  width: clamp(84px, 9vw, 130px);
+  overflow: visible;
+}
+
+@media (max-aspect-ratio: 85/100), (max-width: 700px) {
+  .certificates__view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    align-content: start;
+    row-gap: 1.5svh;
+  }
+  .certificates__title {
+    font-size: 12.6vw;
+  }
+  .certificates__groups {
+    column-gap: 18px;
+  }
+  .certificates__groups button {
+    font-size: 1.0625rem;
+  }
+  .pile {
+    grid-row: 3;
+    width: 92%;
+    margin-top: 8svh;
+  }
+  .certificates__list {
+    margin-top: 4svh;
+  }
+  .certificates__list button {
+    white-space: normal;
+  }
+  .certificates__list h3 {
+    font-size: min(8vw, 4.6svh);
+  }
+  /* Only the certificate on top of the pile is described. */
+  .immersive .certificates__list li {
+    top: 0;
+    transform: none;
+    transition: opacity 0.35s, translate 0.5s var(--ease-out);
+  }
+  .immersive .certificates__list li:not(.is-active) {
+    opacity: 0;
+    translate: 0 24px;
+    transform: none;
+    pointer-events: none;
+  }
+  .immersive .certificates__list .is-active button {
+    translate: none;
+  }
+  .certificates__more {
+    padding-left: 0;
+  }
+}
+
+html:not(.immersive) .certificates__view {
+  display: block;
+  padding-block: calc(var(--header) + 40px) 100px;
+}
+html:not(.immersive) :is(.pile, .certificates__groups) {
+  display: none;
+}
+html:not(.immersive) .certificates__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 36px 48px;
+  margin-top: 40px;
+}
+html:not(.immersive) .certificates__list h3 {
+  font-size: 1.7rem;
+}
+html:not(.immersive) .certificates__list button {
+  white-space: normal;
+  cursor: default;
+}
+html:not(.immersive) .certificates__more {
+  padding: 0;
+}

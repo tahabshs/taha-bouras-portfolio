@@ -6,6 +6,7 @@ import { startMagnets, startReveals } from './lib/effects';
 import { t } from './lib/i18n';
 import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scroll';
 import { About } from './sections/About';
+import { Certificates } from './sections/Certificates';
 import { Hero } from './sections/Hero';
 import { Projects } from './sections/Projects';
 import { Skills } from './sections/Skills';
@@ -28,6 +29,7 @@ export function App() {
         <Skills />
         <Studio />
         <Projects />
+        <Certificates />
       </main>
       <Intro />
     </WorldProvider>
