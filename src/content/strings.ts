@@ -13,14 +13,14 @@ export const strings: GuitarString[] = [
     midi: 40,
     name: { en: 'Music', fr: 'Musique' },
     line: {
-      en: 'Guitar and piano. My goal on the piano is the third movement of the Moonlight Sonata. It has a lot of notes.',
-      fr: 'Guitare et piano. Mon objectif au piano : le troisième mouvement de la Sonate au clair de lune. Il y a beaucoup de notes.',
+      en: 'Guitar since 2021, and piano. Next goal: the third movement of the Moonlight Sonata. It has a lot of notes.',
+      fr: 'La guitare depuis 2021, et le piano. Prochain objectif : le troisième mouvement de la Sonate au clair de lune. Il y a beaucoup de notes.',
     },
   },
   {
     midi: 45,
     name: { en: 'Chess', fr: 'Échecs' },
-    line: { en: 'Strategy, logic, and the only sport where sitting still counts.', fr: 'De la stratégie, de la logique, et le seul sport où rester assis compte.' },
+    line: { en: 'The only sport where sitting still counts. I am tahaotaku3 on Chess.com, and rematches are welcome.', fr: 'Le seul sport où rester assis compte. Je suis tahaotaku3 sur Chess.com, et les revanches sont les bienvenues.' },
   },
   {
     midi: 50,
@@ -30,7 +30,7 @@ export const strings: GuitarString[] = [
   {
     midi: 55,
     name: { en: 'Books', fr: 'Livres' },
-    line: { en: 'The shelf keeps growing. Reading it is a separate project.', fr: 'L’étagère grandit. La lire, c’est un autre projet.' },
+    line: { en: 'Philosophy, mostly, and Camus above everyone. The bookcase is a little further down.', fr: 'Surtout de la philosophie, et Camus avant tout le monde. La bibliothèque est un peu plus bas.' },
   },
   {
     midi: 59,

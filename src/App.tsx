@@ -8,6 +8,7 @@ import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scro
 import { About } from './sections/About';
 import { Certificates } from './sections/Certificates';
 import { Contact } from './sections/Contact';
+import { Evening } from './sections/Evening';
 import { Guitar } from './sections/Guitar';
 import { Hero } from './sections/Hero';
 import { Internship } from './sections/Internship';
@@ -34,6 +35,7 @@ export function App() {
         <Projects />
         <Certificates />
         <Guitar />
+        <Evening />
         <Internship />
         <Contact />
       </main>

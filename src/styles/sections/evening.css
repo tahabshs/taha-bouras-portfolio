@@ -1,0 +1,262 @@
+.evening {
+  --edge: var(--clay-light);
+  position: relative;
+  background: var(--clay-light);
+}
+.evening__title {
+  padding: 15svh var(--gutter) 0.24em;
+  font-size: min(10.6vw, 20svh);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: #4a160c;
+}
+
+.hour {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  padding: calc(var(--header) + 3svh) var(--gutter) 7svh;
+  overflow: clip;
+}
+/* Each hour covers the last one, like cards on a table. */
+.immersive .hour {
+  position: sticky;
+  top: 0;
+}
+.hour__text {
+  position: relative;
+  z-index: 1;
+  width: min(44vw, 40rem);
+}
+.hour__time {
+  margin-left: -0.04em;
+  font: 400 min(15vw, 29svh) / 0.86 var(--font-display);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.hour h3 {
+  margin-top: 0.5em;
+  font-size: min(3.4vw, 6.4svh);
+  line-height: 1.02;
+}
+.hour h3 ~ p {
+  max-width: 27em;
+  margin-top: 0.8em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.hour .link {
+  font-size: var(--text-lead);
+}
+
+.hour--chess {
+  background: var(--clay-light);
+  color: var(--ink);
+}
+.hour--chess .hour__time {
+  color: var(--clay-dark);
+}
+.board {
+  position: absolute;
+  right: -5vw;
+  bottom: -6svh;
+  width: min(50vw, 92svh);
+}
+.board svg {
+  width: 100%;
+}
+.board > svg:first-child {
+  box-shadow: 0 30px 60px rgb(92 26 10 / 0.38);
+}
+.cat--king {
+  --hidden: 60%;
+  left: 54.5%;
+  top: 8%;
+  width: 16%;
+}
+.board .board__crown {
+  position: absolute;
+  left: 57.6%;
+  top: 1.5%;
+  width: 9.8%;
+  rotate: 8deg;
+  pointer-events: none;
+}
+
+.hour--music {
+  background: var(--clay-dark);
+  color: var(--chalk);
+}
+.hour--music .hour__time {
+  color: var(--saffron);
+}
+.hour__later {
+  font-size: var(--text-lead);
+}
+.hour__later strong {
+  font: 400 1.5em / 1 var(--font-display);
+  letter-spacing: -0.04em;
+  color: var(--saffron);
+}
+.record {
+  position: absolute;
+  right: -7vw;
+  bottom: -14svh;
+  width: min(53vw, 104svh);
+}
+.record__disc {
+  width: 100%;
+  border-radius: 50%;
+  box-shadow: 0 30px 70px rgb(30 6 0 / 0.5);
+}
+.record__arm {
+  position: absolute;
+  left: 1%;
+  top: -3%;
+  width: 26%;
+  rotate: -14deg;
+}
+.music__arabic {
+  position: absolute;
+  top: calc(var(--header) + 3svh);
+  left: var(--gutter);
+  width: min(34vw, 54svh);
+  fill: var(--clay);
+}
+
+.hour--anime {
+  background: var(--night-lift);
+  color: var(--chalk);
+}
+.hour--anime .hour__time {
+  color: #8fd0c4;
+}
+.titles {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1svh;
+  padding-top: calc(var(--header) + 1svh);
+  rotate: -4deg;
+  scale: 1.08;
+}
+.titles__row {
+  display: flex;
+  gap: 0.5em;
+  width: max-content;
+  font: 400 min(8.6vw, 15.5svh) / 1.02 var(--font-display);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #3f8b80;
+}
+.titles__row span:nth-child(3n + 1) {
+  color: #22665d;
+  -webkit-text-stroke-color: transparent;
+}
+.titles__row:nth-child(even) {
+  align-self: flex-end;
+}
+
+.panel {
+  position: absolute;
+  right: -2vw;
+  bottom: 5svh;
+  width: min(47vw, 100svh);
+}
+
+.hour--games {
+  background: var(--night);
+  color: var(--chalk);
+}
+.hour--games .hour__text {
+  width: min(47vw, 44rem);
+}
+.hour--games .hour__time {
+  color: #f0d9a6;
+}
+.hour--games h3 {
+  font-size: min(4.6vw, 8.4svh);
+}
+.island {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.island__stem {
+  fill: #dcc48e;
+  stroke: #a08c5c;
+  stroke-width: 2;
+  transform-origin: 0 0;
+  animation: sway 5s var(--delay) ease-in-out infinite alternate;
+}
+.island__tail {
+  transform-box: fill-box;
+  transform-origin: 0 80%;
+  animation: sway 3.4s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { rotate: -4deg; }
+  to { rotate: 9deg; }
+}
+
+@media (max-aspect-ratio: 85/100), (max-width: 700px) {
+  .evening__title {
+    padding-top: 12svh;
+    font-size: 15vw;
+  }
+  .hour {
+    padding-bottom: 5svh;
+  }
+  .hour__text,
+  .hour--games .hour__text {
+    width: auto;
+  }
+  .hour__time {
+    font-size: min(25vw, 17svh);
+  }
+  .hour h3 {
+    font-size: min(8.4vw, 5.4svh);
+  }
+  .hour--games h3 {
+    font-size: min(9vw, 6svh);
+  }
+  .board {
+    top: calc(var(--header) + 1svh);
+    right: -16vw;
+    bottom: auto;
+    width: min(84vw, 46svh);
+  }
+  .record {
+    top: 15svh;
+    right: -30vw;
+    bottom: auto;
+    width: min(100vw, 52svh);
+  }
+  .music__arabic {
+    top: calc(var(--header) + 1svh);
+    width: min(56vw, 32svh);
+  }
+  .panel {
+    right: -22vw;
+    bottom: auto;
+    top: 36svh;
+    width: 108vw;
+  }
+  .titles__row {
+    font-size: min(16vw, 9.5svh);
+  }
+  .island {
+    height: 56%;
+    /* The field fades into the night behind the words. */
+    mask-image: linear-gradient(#000 74%, transparent);
+  }
+}
+
+html:not(.immersive) .hour {
+  min-height: min(100svh, 760px);
+}
