@@ -8,6 +8,7 @@ import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scro
 import { About } from './sections/About';
 import { Hero } from './sections/Hero';
 import { Skills } from './sections/Skills';
+import { Studio } from './sections/Studio';
 
 export function App() {
   useEffect(() => {
@@ -24,6 +25,7 @@ export function App() {
         <Hero />
         <About />
         <Skills />
+        <Studio />
       </main>
       <Intro />
     </WorldProvider>
