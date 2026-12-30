@@ -1,0 +1,83 @@
+.internship {
+  --edge: var(--saffron);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6vw;
+  min-height: 118svh;
+  align-content: center;
+  padding: calc(var(--header) + 5svh) var(--gutter) 16svh;
+  background: var(--saffron);
+  color: var(--ink);
+}
+.internship h2 {
+  font-size: min(7.8vw, 15svh);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.internship__text > p:not(.internship__actions) {
+  max-width: 27em;
+  margin-top: 1.4em;
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.internship__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.internship .button:not(.button--quiet) {
+  --doors: var(--ink);
+  color: var(--chalk);
+}
+@media (hover: hover) {
+  .internship .button:not(.button--quiet):hover {
+    color: var(--ink);
+  }
+}
+.internship__desk {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 27rem, 56svh);
+}
+.internship__cv {
+  position: relative;
+  display: block;
+  rotate: 4deg;
+  transition: rotate 0.7s var(--ease-out), translate 0.7s var(--ease-out);
+}
+.internship__cv img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 2px 0 #04100f33, 0 30px 50px rgb(110 60 0 / 0.42);
+}
+@media (hover: hover) {
+  .internship__cv:hover {
+    rotate: -1deg;
+    translate: 0 -10px;
+  }
+}
+.cat--cv {
+  --hidden: 92%;
+  --peek: 4%;
+  left: 14%;
+  bottom: calc(100% - 26px);
+  width: clamp(88px, 9vw, 128px);
+}
+
+@media (max-width: 800px) {
+  .internship {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 96px;
+    padding-bottom: 12svh;
+  }
+  .internship h2 {
+    font-size: min(14vw, 9svh);
+  }
+  .internship__desk {
+    width: 74%;
+  }
+}

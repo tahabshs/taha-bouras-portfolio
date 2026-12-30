@@ -9,6 +9,7 @@ import { About } from './sections/About';
 import { Certificates } from './sections/Certificates';
 import { Guitar } from './sections/Guitar';
 import { Hero } from './sections/Hero';
+import { Internship } from './sections/Internship';
 import { Projects } from './sections/Projects';
 import { Skills } from './sections/Skills';
 import { Studio } from './sections/Studio';
@@ -32,6 +33,7 @@ export function App() {
         <Projects />
         <Certificates />
         <Guitar />
+        <Internship />
       </main>
       <Intro />
     </WorldProvider>
