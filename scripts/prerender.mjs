@@ -8,6 +8,7 @@ import { build } from 'vite';
 const tempDir = resolve('.prerender');
 const pages = [
   { locale: 'en', file: 'dist/index.html', root: './' },
+  { locale: 'fr', file: 'dist/fr/index.html', root: '../' },
 ];
 
 await build({
