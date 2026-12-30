@@ -1,0 +1,42 @@
+/* Colours are mirrored in src/world/palette.ts for the 3D scenes. */
+:root {
+  --night: #06201f;
+  --night-lift: #0d3a37;
+  --haze: #1f6b62;
+  --powder: #c5d7e0; /* the wall behind Taha in the portrait */
+  --moon: #bdd9e1;
+  --moon-bright: #e3f0f2;
+  --clay: #d9724e;
+  --clay-light: #efa57f;
+  --clay-dark: #93402d;
+  --saffron: #ffbe3d;
+  --ember: #ff9147;
+  --zellige: #0e6b57;
+  --zellige-dark: #083f35;
+  --chalk: #f1f6f3;
+  --ink: #04100f;
+
+  --font-display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --font-text: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif;
+
+  --gutter: clamp(20px, 4vw, 64px);
+  --header: clamp(64px, 9svh, 84px);
+
+  --text-small: 0.9375rem;
+  --text-body: clamp(1.0625rem, 0.98rem + 0.32vw, 1.25rem);
+  --text-lead: clamp(1.25rem, 1rem + 0.95vw, 1.75rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-door: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@property --plate {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --lids {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}

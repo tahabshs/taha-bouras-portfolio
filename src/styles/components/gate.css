@@ -1,0 +1,48 @@
+.gate {
+  position: relative;
+  z-index: 2;
+  height: 175lvh;
+  margin-bottom: -100lvh;
+  pointer-events: none;
+}
+html:not(.immersive) .gate {
+  display: none;
+}
+.gate__view {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: clip;
+}
+.gate__drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gate__title {
+  position: absolute;
+  inset: calc(var(--header) + 3svh) 0 auto;
+  text-align: center;
+  font: 400 min(23svh, 122vw / var(--chars), 15vw) / 1 var(--font-display);
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+  transform-origin: 50% 100%;
+}
+
+/* The top edge of a flat section, rising over a 3D scene. */
+.edge {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: clamp(70px, 12vw, 190px);
+  fill: var(--edge);
+  pointer-events: none;
+}
+.edge--merlons {
+  height: clamp(44px, 6vw, 92px);
+}
+html:not(.immersive) .edge {
+  display: none;
+}

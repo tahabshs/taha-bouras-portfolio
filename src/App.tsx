@@ -1,0 +1,23 @@
+import { useEffect } from 'react';
+import { Header } from './components/Header';
+import { WorldProvider } from './components/WorldProvider';
+import { startMagnets, startReveals } from './lib/effects';
+import { t } from './lib/i18n';
+import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scroll';
+
+export function App() {
+  useEffect(() => {
+    const stops = [startSmoothScroll(), handleAnchorClicks(), startReveals(), startMagnets()];
+    void document.fonts.ready.then(() => ScrollTrigger.refresh());
+    return () => stops.forEach((stop) => stop());
+  }, []);
+
+  return (
+    <WorldProvider>
+      <a className="button skip" href="#about">{t({ en: 'Skip to the content', fr: 'Aller au contenu' })}</a>
+      <Header />
+      <main>
+      </main>
+    </WorldProvider>
+  );
+}

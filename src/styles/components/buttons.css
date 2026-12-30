@@ -1,0 +1,115 @@
+/* A cut-corner tile with two small doors on it. They slide open on hover. */
+.button {
+  --doors: var(--saffron);
+  --cut: 12px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 10px 28px 12px;
+  background: var(--chalk);
+  color: var(--ink);
+  font: 700 1.0625rem / 1.15 var(--font-text);
+  text-decoration: none;
+  text-align: center;
+  clip-path: polygon(
+    var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)
+  );
+  transition: translate 0.5s var(--ease-out), scale 0.2s, color 0.3s;
+}
+.button::before,
+.button::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 0.6px) 0 0;
+  z-index: -1;
+  background: var(--doors);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-door);
+}
+.button::after {
+  inset: 0 0 0 calc(50% - 0.6px);
+  transform-origin: right;
+}
+.button:active {
+  scale: 0.97;
+}
+.button:focus-visible {
+  outline: 3px solid var(--ink) !important;
+  outline-offset: -8px;
+}
+.button:disabled {
+  cursor: progress;
+}
+@media (hover: hover) {
+  .button:hover::before,
+  .button:hover::after {
+    transform: scaleX(0);
+  }
+}
+
+/* The quiet version works the other way round: the doors slide shut. */
+.button--quiet {
+  --doors: var(--chalk);
+  background: rgb(6 32 31 / 0.72);
+  color: var(--chalk);
+}
+.button--quiet::before,
+.button--quiet::after {
+  transform: scaleX(0);
+}
+.button--quiet:focus-visible {
+  outline-color: var(--saffron) !important;
+}
+@media (hover: hover) {
+  .button--quiet:hover {
+    color: var(--ink);
+  }
+  .button--quiet:hover::before,
+  .button--quiet:hover::after {
+    transform: none;
+  }
+}
+
+.link {
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.45s var(--ease-door);
+}
+@media (hover: hover) {
+  .link:hover {
+    animation: redraw 0.7s var(--ease-door);
+  }
+}
+@keyframes redraw {
+  0% { background-size: 100% 2px; background-position: 100% 100%; }
+  49% { background-size: 0 2px; background-position: 100% 100%; }
+  50% { background-size: 0 2px; background-position: 0 100%; }
+  100% { background-size: 100% 2px; background-position: 0 100%; }
+}
+
+.skip,
+.scene-cat {
+  position: absolute;
+  z-index: 25;
+}
+.skip {
+  position: fixed;
+  top: 12px;
+  left: var(--gutter);
+}
+.scene-cat {
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+}
+.skip:not(:focus-visible),
+.scene-cat:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
