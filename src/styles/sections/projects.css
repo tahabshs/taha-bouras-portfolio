@@ -1,0 +1,131 @@
+.immersive .projects__walk {
+  height: calc(100svh + var(--doors) * 95svh);
+}
+/* The title is painted on the wall of the street. */
+.immersive .projects__title {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+/* An enamel sign, like the ones at the corners of the medina. */
+.sign {
+  --enamel: var(--zellige-dark);
+  position: relative;
+  padding: clamp(28px, 2.6vw, 44px) clamp(26px, 2.6vw, 46px);
+  /* The four screws are drawings: gradients here made the first signs stutter. */
+  --screw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='5.2' fill='%23000' fill-opacity='.2'/%3E%3Ccircle cx='6' cy='6' r='3.7' fill='%23cfdad6'/%3E%3C/svg%3E");
+  background:
+    var(--screw) left 10px top 10px / 12px 12px no-repeat,
+    var(--screw) right 10px top 10px / 12px 12px no-repeat,
+    var(--screw) left 10px bottom 10px / 12px 12px no-repeat,
+    var(--screw) right 10px bottom 10px / 12px 12px no-repeat,
+    var(--enamel);
+  color: var(--chalk);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 5px var(--enamel), inset 0 0 0 7px var(--chalk), inset 0 2px 0 7px #fff2, 0 3px 0 #04100f66, 0 22px 34px rgb(60 14 4 / 0.42);
+}
+.sign h3 {
+  font-size: min(4.1vw, 8svh);
+  line-height: 1;
+}
+.sign p {
+  margin-top: 14px;
+}
+.sign p.sign__number {
+  position: absolute;
+  top: 0;
+  right: clamp(26px, 2.6vw, 46px);
+  margin: 0;
+  padding: 16px 12px 12px;
+  background: var(--chalk);
+  color: var(--enamel);
+  font: 400 1.5rem / 1 var(--font-display);
+}
+.sign__tools {
+  font-weight: 700;
+  color: var(--saffron);
+}
+.sign__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+.sign--ajar {
+  --enamel: #17454f;
+}
+
+.immersive .sign {
+  position: absolute;
+  left: calc(var(--gutter) + 1vw);
+  top: 50%;
+  width: min(37vw, 34rem);
+  translate: 0 calc(-50% - 2svh);
+  transform-origin: 50% 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.immersive .sign.is-here {
+  opacity: 1;
+  pointer-events: auto;
+  animation: hang 1.3s;
+}
+/* The sign drops onto its nail and swings to rest. */
+@keyframes hang {
+  0% { rotate: -9deg; translate: 0 calc(-50% - 12svh); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  28% { rotate: 4.5deg; translate: 0 calc(-50% - 2svh); }
+  50% { rotate: -2.4deg; }
+  72% { rotate: 1.1deg; }
+  100% { rotate: 0deg; }
+}
+.immersive .sign__picture {
+  display: none;
+}
+
+@media (max-aspect-ratio: 85/100) {
+  .immersive .sign {
+    top: auto;
+    bottom: 3svh;
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    translate: none;
+  }
+  .sign h3 {
+    font-size: min(8.6vw, 5.4svh);
+    max-width: 82%;
+  }
+  .sign p {
+    margin-top: 10px;
+  }
+  @keyframes hang {
+    0% { translate: 0 60px; }
+    100% { translate: 0 0; }
+  }
+}
+
+html:not(.immersive) .projects {
+  padding: calc(var(--header) + 40px) var(--gutter) 100px;
+  background: var(--clay);
+  color: var(--ink);
+}
+html:not(.immersive) .projects__title {
+  font-size: min(15vw, 9rem);
+}
+html:not(.immersive) .projects__signs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  align-items: start;
+  gap: 32px;
+  margin-top: 40px;
+}
+html:not(.immersive) .sign h3 {
+  max-width: 80%;
+  font-size: 2.4rem;
+}
+.sign__picture {
+  width: 100%;
+  height: auto;
+  margin-top: 20px;
+}

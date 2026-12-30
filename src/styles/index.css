@@ -6,7 +6,9 @@
 @import './components/intro.css';
 @import './components/gate.css';
 @import './components/cats.css';
+@import './components/room.css';
 @import './sections/hero.css';
 @import './sections/about.css';
 @import './sections/skills.css';
 @import './sections/studio.css';
+@import './sections/projects.css';

@@ -7,6 +7,7 @@ import { t } from './lib/i18n';
 import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scroll';
 import { About } from './sections/About';
 import { Hero } from './sections/Hero';
+import { Projects } from './sections/Projects';
 import { Skills } from './sections/Skills';
 import { Studio } from './sections/Studio';
 
@@ -26,6 +27,7 @@ export function App() {
         <About />
         <Skills />
         <Studio />
+        <Projects />
       </main>
       <Intro />
     </WorldProvider>

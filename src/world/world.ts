@@ -1,9 +1,10 @@
 import { Medina } from './medina';
 import type Piano from './piano';
 import { Stage, type StageScene } from './stage';
+import type Street from './street';
 
 /** Scenes that are built after the opening. */
-type LateScene = 'piano';
+type LateScene = 'piano' | 'street';
 export type SceneId = 'hero' | LateScene | 'finale';
 
 const whenIdle = (seconds: number) =>
@@ -22,9 +23,10 @@ export class World {
   readonly stage: Stage;
   readonly medina: Medina;
   piano?: Piano;
+  street?: Street;
 
   private current: SceneId | null = null;
-  private readonly progress: Record<SceneId, number> = { hero: 0, piano: 0, finale: 0 };
+  private readonly progress: Record<SceneId, number> = { hero: 0, piano: 0, street: 0, finale: 0 };
   private readonly watchers = new Set<(id: SceneId) => void>();
   private readonly quality = pickQuality();
   private loading?: Promise<void>;
@@ -46,7 +48,7 @@ export class World {
   loadRest(delay: number): Promise<void> {
     this.loading ??= (async () => {
       await Promise.all([document.fonts.load('40px "Dela Gothic One"'), whenIdle(delay)]);
-      const waiting: LateScene[] = ['piano'];
+      const waiting: LateScene[] = ['piano', 'street'];
       while (waiting.length > 0) {
         // Whoever jumped ahead gets the scene they are looking at first.
         const wanted = Math.max(0, waiting.findIndex((id) => id === this.current));
@@ -63,6 +65,11 @@ export class World {
     if (id === 'piano') {
       const { default: Piano } = await import('./piano');
       this.piano = await this.warmed(new Piano(this.quality));
+    } else if (id === 'street') {
+      const { default: Street } = await import('./street');
+      const street = new Street(this.quality);
+      await street.hung();
+      this.street = await this.warmed(street);
     }
   }
 
@@ -72,7 +79,7 @@ export class World {
   }
 
   /** The scene as far as its cat is concerned, or undefined while it loads. */
-  withCat(id: SceneId): Medina | Piano | undefined {
+  withCat(id: SceneId): Medina | Piano | Street | undefined {
     return id === 'hero' || id === 'finale' ? this.medina : this[id];
   }
 
@@ -123,5 +130,6 @@ export class World {
     this.stage.dispose();
     this.medina.dispose();
     this.piano?.dispose();
+    this.street?.dispose();
   }
 }
