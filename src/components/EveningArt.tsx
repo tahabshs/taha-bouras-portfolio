@@ -41,7 +41,7 @@ export function ChessBoard() {
 export function LongRecord() {
   return (
     <div className="record" aria-hidden="true">
-      <svg viewBox="-200 -200 400 400" className="record__disc">
+      <div className="record__spin"><svg viewBox="-200 -200 400 400" className="record__disc">
         <circle r="198" fill="#0a1514" />
         {[186, 172, 159, 143, 128, 112, 97].map((r, i) => <circle key={r} r={r} fill="none" stroke={i % 3 ? '#1b3230' : '#2c4c48'} strokeWidth={i % 3 ? 1.4 : 2.4} />)}
         <path d="M0-192A192 192 0 0 1 136-136L62-62A88 88 0 0 0 0-88Z" fill="#fff" opacity=".07" />
@@ -50,7 +50,7 @@ export function LongRecord() {
         <circle r="72" fill="none" stroke="var(--clay-dark)" strokeWidth="2.5" />
         <path d={THE_LADY} transform="translate(-63 26) scale(.9)" fill="#4a160c" />
         <circle r="5" fill="#0a1514" cy="46" />
-      </svg>
+      </svg></div>
       <svg className="record__arm" viewBox="0 0 120 300">
         <path d="M92 26V178L46 262" fill="none" stroke="var(--chalk)" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
         <circle cx="92" cy="26" r="24" fill="var(--chalk)" /><circle cx="92" cy="26" r="9" fill="var(--clay-dark)" />

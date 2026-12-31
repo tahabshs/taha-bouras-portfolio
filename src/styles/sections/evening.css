@@ -105,7 +105,17 @@
   bottom: -14svh;
   width: min(53vw, 104svh);
 }
+.record__spin {
+  animation: spin 1.8s linear infinite paused; /* 33 turns a minute */
+}
+.is-playing .record__spin {
+  animation-play-state: running;
+}
+@keyframes spin {
+  to { rotate: 1turn; }
+}
 .record__disc {
+  display: block;
   width: 100%;
   border-radius: 50%;
   box-shadow: 0 30px 70px rgb(30 6 0 / 0.5);
@@ -115,7 +125,44 @@
   left: 1%;
   top: -3%;
   width: 26%;
-  rotate: -14deg;
+  transform-origin: 77% 9%;
+  rotate: -4deg;
+  transition: rotate 1.1s var(--ease-door);
+}
+.is-playing .record__arm {
+  rotate: -22deg;
+}
+.music__screen {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 7svh;
+  z-index: 1;
+  width: min(33vw, 32rem);
+  min-width: 260px;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  background: #0a1514;
+  box-shadow: 0 24px 60px rgb(30 6 0 / 0.55);
+}
+.music__screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+:is(.is-idle, .is-failed) .music__screen {
+  visibility: hidden;
+}
+.music__play {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 1.5em;
+}
+.music__play p {
+  font-weight: 700;
 }
 .music__arabic {
   position: absolute;
@@ -236,6 +283,10 @@
     right: -30vw;
     bottom: auto;
     width: min(100vw, 52svh);
+  }
+  .music__screen {
+    inset: calc(var(--header) + 11svh) auto auto var(--gutter);
+    width: min(76vw, 40svh);
   }
   .music__arabic {
     top: calc(var(--header) + 1svh);

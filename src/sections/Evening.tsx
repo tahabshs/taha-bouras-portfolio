@@ -1,10 +1,11 @@
 import { useRef, type ReactNode } from 'react';
 import { ArabicName, ChessBoard, Island, LongRecord, MangaEyes } from '../components/EveningArt';
 import { SectionEdge } from '../components/SectionEdge';
-import { anime, chess, games, singers } from '../content/evening';
+import { anime, chess, games, singer, song } from '../content/evening';
 import { useScrollScene } from '../lib/hooks';
-import { list, t } from '../lib/i18n';
+import { list, t, type Text } from '../lib/i18n';
 import { gsap } from '../lib/scroll';
+import { useSong, type SongState } from '../lib/song';
 
 interface HourProps {
   name: string;
@@ -12,13 +13,15 @@ interface HourProps {
   title: string;
   tone: 'dark' | 'light';
   plate: string;
+  /** Extra class names. */
+  mood?: string;
   children: ReactNode;
   art: ReactNode;
 }
 
-function Hour({ name, time, title, tone, plate, children, art }: HourProps) {
+function Hour({ name, time, title, tone, plate, mood = '', children, art }: HourProps) {
   return (
-    <li className={`hour hour--${name}`} data-tone={tone} data-plate={plate}>
+    <li className={`hour hour--${name} ${mood}`} data-tone={tone} data-plate={plate}>
       {art}
       <div className="hour__text">
         <p className="hour__time">{time}</p>
@@ -26,6 +29,48 @@ function Hour({ name, time, title, tone, plate, children, art }: HourProps) {
         {children}
       </div>
     </li>
+  );
+}
+
+const songButton: Record<SongState, Text> = {
+  idle: { en: `Play ${song.title}`, fr: `Écouter ${song.title}` },
+  loading: { en: 'Looking for the record…', fr: 'Je cherche le disque…' },
+  playing: { en: 'Pause', fr: 'Pause' },
+  paused: { en: 'Play', fr: 'Lecture' },
+  failed: { en: 'Try again', fr: 'Réessayer' },
+};
+
+/** The record really plays. An hour later it is still the same song, because it lasts that long. */
+function MusicHour() {
+  const { state, toggle, box } = useSong(song.video);
+  return (
+    <Hour
+      name="music"
+      time="21:00"
+      title={t({ en: 'One song.', fr: 'Une chanson.' })}
+      tone="dark"
+      plate="var(--clay-dark)"
+      mood={`is-${state}`}
+      art={<><ArabicName /><LongRecord /><div ref={box} className="music__screen" /></>}
+    >
+      <p>
+        {t({
+          en: `I listen to everything, but ${t(singer)} comes first.`,
+          fr: `J’écoute de tout, mais ${t(singer)} passe avant.`,
+        })}
+      </p>
+      <div className="music__play">
+        <button type="button" className="button" onClick={toggle} data-magnetic>{t(songButton[state])}</button>
+        <p role="status">
+          {state === 'failed' ? (
+            <>{t({ en: 'YouTube isn’t answering.', fr: 'YouTube ne répond pas.' })} <a className="link" href={`https://www.youtube.com/watch?v=${song.video}`} target="_blank" rel="noreferrer">{t({ en: 'Open the song there', fr: 'Ouvrir la chanson là-bas' })}</a></>
+          ) : (
+            t({ en: '59 minutes, from YouTube', fr: '59 minutes, sur YouTube' })
+          )}
+        </p>
+      </div>
+      <p className="hour__later"><strong>22:00</strong> {t({ en: 'Same song.', fr: 'Même chanson.' })}</p>
+    </Hour>
   );
 }
 
@@ -58,22 +103,14 @@ export function Evening() {
         <Hour name="chess" time="20:00" title={t({ en: 'One quick chess game.', fr: 'Une petite partie d’échecs.' })} tone="light" plate="var(--clay-light)" art={<ChessBoard />}>
           <p>
             {t({
-              en: `I’m at ${chess.rating} on Chess.com, looking for people to blame it on. In this one, the cat did not see the rook.`,
+              en: `I’m ${chess.rating} on Chess.com and looking for someone to blame. In this one, the cat did not see the rook.`,
               fr: `Je suis à ${chess.rating} sur Chess.com, et je cherche des coupables. Dans cette partie, le chat n’a pas vu la tour.`,
             })}
           </p>
           <p><a className="link" href={chess.link} target="_blank" rel="noreferrer">{t({ en: `Challenge ${chess.user}`, fr: `Défier ${chess.user}` })}</a></p>
         </Hour>
 
-        <Hour name="music" time="21:00" title={t({ en: 'One song.', fr: 'Une chanson.' })} tone="dark" plate="var(--clay-dark)" art={<><ArabicName /><LongRecord /></>}>
-          <p>
-            {t({
-              en: `I listen to everything, but ${t(singers.first)} comes first. After her: ${t(singers.then)}.`,
-              fr: `J’écoute de tout, mais ${t(singers.first)} passe avant. Après elle : ${t(singers.then)}.`,
-            })}
-          </p>
-          <p className="hour__later"><strong>22:00</strong> {t({ en: 'Same song.', fr: 'Même chanson.' })}</p>
-        </Hour>
+        <MusicHour />
 
         <Hour
           name="anime"
@@ -94,11 +131,11 @@ export function Evening() {
         </Hour>
 
         <Hour name="games" time="02:00" title={games.favourite} tone="dark" plate="var(--night)" art={<Island />}>
-          <p>{t({ en: 'The best game I have ever played. Just one more mission.', fr: 'Le meilleur jeu auquel j’ai joué. Encore une petite mission.' })}</p>
+          <p>{t({ en: 'The best game I’ve ever played. Just one more mission.', fr: 'Le meilleur jeu auquel j’ai joué. Encore une petite mission.' })}</p>
           <p>
             {t({
-              en: `Also played, in no healthy order: ${list(games.others)}. I used to be a pro at Free Fire and I’m still dangerous at FIFA.`,
-              fr: `Joués aussi, sans ordre raisonnable : ${list(games.others)}. J’étais joueur pro sur Free Fire et je reste dangereux à FIFA.`,
+              en: `Also, in no particular order: ${list(games.others)}. I used to be a pro at Free Fire, and I’m still dangerous at FIFA.`,
+              fr: `Et aussi, dans le désordre : ${list(games.others)}. J’ai été joueur pro sur Free Fire, et je reste dangereux à FIFA.`,
             })}
           </p>
           <p>{t({ en: 'It Takes Two and A Way Out need a second player. Applications are open.', fr: 'It Takes Two et A Way Out se jouent à deux. Les candidatures sont ouvertes.' })}</p>
