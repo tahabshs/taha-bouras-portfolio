@@ -92,17 +92,6 @@
   letter-spacing: -0.03em;
 }
 
-.about__also {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px 6vw;
-  margin-bottom: 12svh;
-  padding-inline: var(--gutter);
-  font-size: var(--text-lead);
-  font-weight: 700;
-  line-height: 1.35;
-}
-
 /* A row of arches, one for every step. The last one is still empty. */
 .about__path {
   display: grid;
@@ -211,9 +200,6 @@ a.step strong {
   }
   .about__statement {
     margin-block: 16svh;
-  }
-  .about__also {
-    grid-template-columns: 1fr;
   }
   .about__path {
     grid-template-columns: 1fr 1fr;

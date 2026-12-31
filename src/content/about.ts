@@ -7,6 +7,12 @@ export interface Step {
   note: Text;
 }
 
+/** Set very large, and read word by word while the page scrolls. */
+export const statement: Text = {
+  en: 'I’m curious about pretty much everything. A guitar chord, a chess opening, the way a server answers: I want to know how it works, then I want to try it myself. I’m ambitious too. Every project has to teach me something the last one didn’t.',
+  fr: 'Je suis curieux d’à peu près tout. Un accord de guitare, une ouverture aux échecs, la façon dont un serveur répond : je veux comprendre comment ça marche, puis essayer moi-même. Et je suis ambitieux : chaque projet doit m’apprendre quelque chose que le précédent ne m’a pas appris.',
+};
+
 /** The road so far, oldest first. The last arch is still empty and belongs to the internship. */
 export const path: Step[] = [
   {
@@ -26,19 +32,7 @@ export const path: Step[] = [
   },
   {
     when: { en: '2026', fr: '2026' },
-    title: { en: 'Trefellas', fr: 'Trefellas' },
-    note: { en: 'The web studio I started with two friends', fr: 'Le studio web lancé avec deux amis' },
+    title: { en: 'Mirava', fr: 'Mirava' },
+    note: { en: 'My biggest project so far, for a surf house near Agadir', fr: 'Mon plus gros projet à ce jour, pour une surf house près d’Agadir' },
   },
-];
-
-export const languages: Array<{ name: Text; level: Text }> = [
-  { name: { en: 'Arabic', fr: 'arabe' }, level: { en: 'native', fr: 'langue maternelle' } },
-  { name: { en: 'English', fr: 'anglais' }, level: { en: 'B2', fr: 'B2' } },
-  { name: { en: 'French', fr: 'français' }, level: { en: 'B1', fr: 'B1' } },
-  { name: { en: 'Cat', fr: 'chat' }, level: { en: 'still learning', fr: 'en cours d’apprentissage' } },
-];
-
-export const clubs: Array<{ name: string; note: Text }> = [
-  { name: 'Enactus', note: { en: 'student projects with a social purpose', fr: 'des projets étudiants à but social' } },
-  { name: 'PIE', note: { en: 'the entrepreneurial innovation programme', fr: 'le Programme d’Innovation Entrepreneuriale' } },
 ];

@@ -2,17 +2,12 @@ import { useRef, type CSSProperties } from 'react';
 import portraitSmall from '../assets/images/portrait-small.webp';
 import portrait from '../assets/images/portrait.webp';
 import { HidingCat } from '../components/HidingCat';
-import { clubs, languages, path as steps } from '../content/about';
+import { path as steps, statement } from '../content/about';
 import { site } from '../content/site';
 import { archPath, measureArch } from '../lib/arch';
 import { useAge, useScrollScene } from '../lib/hooks';
-import { list, t, type Text } from '../lib/i18n';
+import { t } from '../lib/i18n';
 import { gsap } from '../lib/scroll';
-
-const statement: Text = {
-  en: 'With two friends, I run Trefellas, a small web studio in Meknes. So far we’ve made sites for a journalist, a charity and a business that repairs car headlights at your door.',
-  fr: 'Avec deux amis, je fais tourner Trefellas, un petit studio web à Meknès. Nous avons déjà fait des sites pour une journaliste, une association et une entreprise qui rénove les phares de voiture devant chez vous.',
-};
 
 const frame = { width: 100, jamb: 64, bulge: 0.1, point: 0.08 };
 const frameTop = measureArch(frame).apex;
@@ -74,7 +69,7 @@ export function About() {
     <section ref={root} id="about" className="about" data-tone="light" data-plate="var(--powder)">
       <div className="about__meet">
         <h2 className="about__title">
-          <span className="about__hi">{t({ en: 'Hi, I’m', fr: 'Je suis' })}</span>{' '}
+          <span className="about__hi">{t({ en: 'Hi, I’m', fr: 'Moi, c’est' })}</span>{' '}
           <span className="about__taha">{site.firstName}.</span>
         </h2>
 
@@ -120,17 +115,6 @@ export function About() {
           <span key={i}>{word} </span>
         ))}
       </p>
-
-      <div className="about__also">
-        <p>
-          {t({ en: 'I speak ', fr: 'Je parle ' })}
-          {list(languages.map(({ name, level }) => `${t(name)} (${t(level)})`))}.
-        </p>
-        <p>
-          {t({ en: 'After class there’s ', fr: 'Après les cours, il y a ' })}
-          {list(clubs.map(({ name, note }) => `${name} (${t(note)})`))}.
-        </p>
-      </div>
 
       <ol className="about__path" style={{ '--steps': steps.length + (site.internship.open ? 1 : 0) } as CSSProperties} aria-label={t({ en: 'My path', fr: 'Mon parcours' })}>
         {steps.map(({ when, title, note }) => (
