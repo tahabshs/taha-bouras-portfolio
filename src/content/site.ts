@@ -21,8 +21,11 @@ export const site = {
   internship: {
     /** Set to false once you have found one, and every mention disappears. */
     open: true,
-    /** When and where. For example { en: 'From March 2027.', fr: 'À partir de mars 2027.' }. */
-    dates: { en: 'Remote suits me best, and the dates are open.', fr: 'À distance, c’est l’idéal, et les dates sont libres.' },
+    /** How long, from when, and where. */
+    dates: {
+      en: 'We can work out the length and the dates together. Remote is ideal, the cat already has a desk.',
+      fr: 'La durée et les dates, on en parle ensemble. À distance, c’est l’idéal : le chat a déjà son bureau.',
+    },
   },
 
   links: [

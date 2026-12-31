@@ -11,12 +11,12 @@ export function Internship() {
     <section id="internship" className="internship" data-tone="light" data-plate="var(--saffron)">
       <SectionEdge shape="merlons" />
       <div className="internship__text">
-        <h2>{open ? t({ en: 'One month. Put me to work.', fr: 'Un mois. Au travail.' }) : t({ en: 'The one-page version.', fr: 'La version en une page.' })}</h2>
+        <h2>{open ? t({ en: 'When do I start?', fr: 'Je commence quand ?' }) : t({ en: 'The one-page version.', fr: 'La version en une page.' })}</h2>
         {open && (
           <p>
             {t({
-              en: 'I’m looking for a one-month internship in web development, front end or back end. I bring the code. The cat stays home.',
-              fr: 'Je cherche un stage d’un mois en développement web, front-end ou back-end. J’apporte le code. Le chat reste à la maison.',
+              en: 'I’m looking for an internship in web development, front end or back end.',
+              fr: 'Je cherche un stage en développement web, front-end ou back-end.',
             })}{' '}
             {t(dates)}
           </p>

@@ -70,7 +70,7 @@ export function Hero() {
                 {site.internship.open && (
                   <>
                     {' '}
-                    <a className="link" href="#internship">{t({ en: 'Looking for a one-month internship', fr: 'Je cherche un stage d’un mois' })}</a>
+                    <a className="link" href="#internship">{t({ en: 'Looking for an internship', fr: 'Je cherche un stage' })}</a>
                   </>
                 )}
               </p>
