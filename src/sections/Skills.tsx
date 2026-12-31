@@ -158,7 +158,7 @@ export function Skills() {
 
           <div className="skills__finale">
             <div className={`skills__touched ${touched >= 0 ? kindOf(touched) : ''}`} aria-hidden="true">
-              <p className="skills__prompt">{touched < 0 ? t({ en: 'Press any key.', fr: 'Jouez une touche.' }) : skillName(skills[touched])}</p>
+              <p className="skills__prompt">{touched < 0 ? t({ en: 'Press any key.', fr: 'Jouez une note.' }) : skillName(skills[touched])}</p>
               <p className={`skills__usage ${touched < 0 ? 'for-keys' : ''}`}>
                 {touched < 0 ? t({ en: 'Your computer keyboard works too, from A to L.', fr: 'Le clavier de votre ordinateur marche aussi.' }) : usage(skills[touched])}
               </p>

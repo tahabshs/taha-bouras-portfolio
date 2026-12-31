@@ -39,7 +39,7 @@ export const strings: GuitarString[] = [
   },
   {
     midi: 64,
-    name: { en: 'Games and anime', fr: 'Jeux et anime' },
+    name: { en: 'Games and anime', fr: 'Jeux et animes' },
     line: { en: 'Long stories and big maps. “One more episode” is not a unit of time.', fr: 'De longues histoires et de grandes cartes. « Encore un épisode » n’est pas une unité de temps.' },
   },
 ];
