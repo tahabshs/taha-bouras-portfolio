@@ -8,6 +8,7 @@ import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scro
 import { About } from './sections/About';
 import { Certificates } from './sections/Certificates';
 import { Contact } from './sections/Contact';
+import { Curious } from './sections/Curious';
 import { Evening } from './sections/Evening';
 import { Guitar } from './sections/Guitar';
 import { Hero } from './sections/Hero';
@@ -15,7 +16,6 @@ import { Internship } from './sections/Internship';
 import { Library } from './sections/Library';
 import { Projects } from './sections/Projects';
 import { Skills } from './sections/Skills';
-import { Studio } from './sections/Studio';
 
 export function App() {
   useEffect(() => {
@@ -32,7 +32,7 @@ export function App() {
         <Hero />
         <About />
         <Skills />
-        <Studio />
+        <Curious />
         <Projects />
         <Certificates />
         <Guitar />

@@ -9,7 +9,7 @@ import { Wordmark } from './Wordmark';
 const links: Array<{ id: string; from?: string; label: Text }> = [
   { id: 'about', label: { en: 'About', fr: 'À propos' } },
   { id: 'skills', label: { en: 'Skills', fr: 'Compétences' } },
-  { id: 'projects', from: 'studio', label: { en: 'Projects', fr: 'Projets' } },
+  { id: 'projects', label: { en: 'Projects', fr: 'Projets' } },
   { id: 'certificates', label: { en: 'Certificates', fr: 'Certificats' } },
   { id: 'guitar', label: { en: 'Guitar', fr: 'Guitare' } },
   { id: 'library', label: { en: 'Library', fr: 'Bibliothèque' } },

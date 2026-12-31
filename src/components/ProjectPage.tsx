@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties, type MouseEvent } from 'react';
-import { projects, studioSites, type Project } from '../content/projects';
+import { projects, type Project } from '../content/projects';
 import { archPath, measureArch } from '../lib/arch';
 import { doorColour } from '../lib/door-colours';
 import { t } from '../lib/i18n';
@@ -127,16 +127,6 @@ export function ProjectPage({ project, onLeave, onNext, onClosed }: Props) {
                   <>
                     <h3>{t({ en: 'Where it stands', fr: 'Où ça en est' })}</h3>
                     <p>{t(shown.status)}</p>
-                  </>
-                )}
-                {shown.slug === 'trefellas' && (
-                  <>
-                    <h3>{t({ en: 'Made by the studio', fr: 'Faits par le studio' })}</h3>
-                    <ul className="room__sites">
-                      {studioSites.map(({ name, line, link }) => (
-                        <li key={name}><a className="link" href={link} {...newTab}>{name}</a>, {t(line)}</li>
-                      ))}
-                    </ul>
                   </>
                 )}
               </div>

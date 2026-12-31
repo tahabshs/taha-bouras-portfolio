@@ -192,22 +192,3 @@ export const projects: Project[] = [
 export const projectBySlug = (slug: string) => projects.find((project) => project.slug === slug);
 /** The part of a title that fits in a sentence: "Mirava", not "Mirava Surfhouse". */
 export const shortTitle = ({ title }: Project) => title.replace(/ (Surfhouse|Services)$/, '');
-
-export interface StudioSite {
-  name: string;
-  line: Text;
-  link: string;
-  picture: string;
-  /** Width and height of the picture, so the page keeps its place free while it loads. */
-  size: [number, number];
-}
-
-/** Client sites I worked on with Trefellas. All of them are online. */
-export const studioSites: StudioSite[] = [
-  { name: 'Assia Dahmouni', line: { en: 'a journalist', fr: 'une journaliste' }, link: 'https://assia-dahmouni.vercel.app/', picture: 'assia.webp', size: [1000, 556] },
-  { name: 'Phare Pro Max', line: { en: 'headlight repairs at your door', fr: 'la rénovation de phares à domicile' }, link: 'https://phare-pro-max.vercel.app/', picture: 'phare.webp', size: [1000, 556] },
-  { name: 'PIE Market', line: { en: 'a student fair', fr: 'une foire étudiante' }, link: 'https://pie-market.netlify.app/', picture: 'pie-market.webp', size: [1000, 556] },
-  { name: 'Khadija Sbaa', line: { en: 'a creative portfolio', fr: 'un portfolio créatif' }, link: 'https://khadija-sbaa.vercel.app/', picture: 'khadija.webp', size: [1000, 561] },
-  { name: 'Aman Al Khayriya', line: { en: 'a charity, in Arabic', fr: 'une association, en arabe' }, link: 'https://aman-charity-seven.vercel.app/', picture: 'aman.webp', size: [640, 706] },
-  { name: 'Habib Auto Parts', line: { en: 'a car parts shop', fr: 'un magasin de pièces auto' }, link: 'https://habib-tan.vercel.app/', picture: 'habib.webp', size: [1000, 289] },
-];
