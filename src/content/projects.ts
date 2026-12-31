@@ -19,6 +19,8 @@ export interface Project {
   code: string;
   /** Files in /src/assets/images/projects. `door` hangs behind the door; without it the door stays ajar. */
   pictures: { door?: string; wide?: string; more?: string; phone?: string };
+  /** A picture that changes when you click it, and the line above it. */
+  reel?: { files: string[]; note: Text };
 }
 
 const pictures = (slug: string, more = false) => ({
@@ -40,17 +42,21 @@ export const projects: Project[] = [
     year: '2026',
     status: { en: 'Built and tested, not open to guests yet', fr: 'Construit et testé, pas encore ouvert aux clients' },
     about: {
-      en: 'My biggest project so far, for a real client. Behind the ocean video there is a complete booking system: rooms, prices, payments, arrivals, housekeeping and a team with different access rights. In English, French and Arabic.',
-      fr: 'Mon plus gros projet à ce jour, pour un vrai client. Derrière la vidéo de l’océan, il y a un vrai système de réservation : chambres, prix, paiements, arrivées, ménage et une équipe avec des droits différents. En français, en anglais et en arabe.',
+      en: 'My biggest project so far, for a real client. Behind the waves there is a complete booking system: rooms, prices, payments, arrivals, housekeeping and a team with different access rights. In English, French and Arabic.',
+      fr: 'Mon plus gros projet à ce jour, pour un vrai client. Derrière les vagues, il y a un vrai système de réservation : chambres, prix, paiements, arrivées, ménage et une équipe avec des droits différents. En français, en anglais et en arabe.',
     },
     did: {
-      en: ['A 3D scene of a surfboard that follows the scroll', 'Online booking with a calendar and live prices', 'A back office for the team, with roles and activity history', '111 server tests and 31 browser tests, so I can sleep'],
-      fr: ['Une planche de surf en 3D qui suit le défilement', 'La réservation en ligne, avec calendrier et prix en direct', 'Un back-office pour l’équipe, avec rôles et historique', '111 tests serveur et 31 tests navigateur, pour dormir tranquille'],
+      en: ['A headline that sinks under water, and a 3D surfboard waiting at the bottom', 'Online booking with a calendar and live prices', 'A back office for the team, with roles and activity history', '111 server tests and 31 browser tests, so I can sleep'],
+      fr: ['Un titre qui coule sous l’eau, et une planche de surf en 3D qui attend au fond', 'La réservation en ligne, avec calendrier et prix en direct', 'Un back-office pour l’équipe, avec rôles et historique', '111 tests serveur et 31 tests navigateur, pour dormir tranquille'],
     },
     tools: ['React', 'Three.js', 'Tailwind', 'Node.js', 'Express', 'SQLite'],
     link: '',
     code: 'https://github.com/tahabshs/mirava-surf-house',
-    pictures: pictures('mirava', true),
+    pictures: pictures('mirava'),
+    reel: {
+      files: ['mirava-mid-length.webp', 'mirava-shortboard.webp', 'mirava-longboard.webp'],
+      note: { en: 'Click the board to try the next one.', fr: 'Cliquez sur la planche pour essayer la suivante.' },
+    },
   },
   {
     slug: 'cleanmedi',
@@ -73,28 +79,6 @@ export const projects: Project[] = [
     link: 'https://cleanmediservices.netlify.app/',
     code: '',
     pictures: pictures('cleanmedi'),
-  },
-  {
-    slug: 'trefellas',
-    title: 'Trefellas',
-    line: {
-      en: 'The website of our own studio. The hardest clients were us.',
-      fr: 'Le site de notre propre studio. Les clients les plus difficiles, c’était nous.',
-    },
-    kind: { en: 'Studio website, co-founder', fr: 'Site du studio, cofondateur' },
-    year: '2026',
-    about: {
-      en: 'Trefellas is three developers in Meknes. Our logo has four pieces: three are us, the blue one is the client. The site lets you play with all of them, in English and French.',
-      fr: 'Trefellas, ce sont trois développeurs à Meknès. Notre logo a quatre pièces : trois pour nous, et la bleue pour le client. Le site vous laisse jouer avec toutes, en français et en anglais.',
-    },
-    did: {
-      en: ['An opening scene built from the pieces of the logo', 'Case studies for our client work', 'Small live demos of what we sell', 'A contact form that works by keyboard too'],
-      fr: ['Une scène d’ouverture construite avec les pièces du logo', 'Des études de cas de nos projets clients', 'De petites démos en direct de ce que nous proposons', 'Un formulaire de contact utilisable au clavier'],
-    },
-    tools: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Framer Motion'],
-    link: 'https://trefellas.vercel.app/',
-    code: '',
-    pictures: pictures('trefellas'),
   },
   {
     slug: 'collabify',
@@ -126,7 +110,7 @@ export const projects: Project[] = [
       en: 'A social network for developers. Yes, someone always asks about centring a div.',
       fr: 'Un réseau social pour développeurs. Oui, quelqu’un demande toujours comment centrer une div.',
     },
-    kind: { en: 'School project, full stack', fr: 'Projet d’école, full stack' },
+    kind: { en: 'School project, full stack', fr: 'Projet d’école, full-stack' },
     year: '2026',
     about: {
       en: 'Accounts, a feed, posts, likes, comments and profiles, written in plain PHP without a framework. The best way to understand what frameworks do for you.',
@@ -165,10 +149,32 @@ export const projects: Project[] = [
     pictures: { door: 'taha-ai-door.webp', wide: 'taha-ai-wide.webp' },
   },
   {
+    slug: 'trefellas',
+    title: 'Trefellas',
+    line: {
+      en: 'A small studio I share with two friends. The hardest clients were us.',
+      fr: 'Un petit studio que je partage avec deux amis. Les clients les plus difficiles, c’était nous.',
+    },
+    kind: { en: 'Studio website, co-founder', fr: 'Site du studio, cofondateur' },
+    year: '2026',
+    about: {
+      en: 'The site of our studio. The logo has four pieces: three are us, the blue one is the client. You can play with all of them, in English and French.',
+      fr: 'Le site de notre studio. Le logo a quatre pièces : trois pour nous, et la bleue pour le client. Vous pouvez jouer avec toutes, en français et en anglais.',
+    },
+    did: {
+      en: ['An opening scene built from the pieces of the logo', 'Case studies for our client work', 'Small live demos of what we sell', 'A contact form that works by keyboard too'],
+      fr: ['Une scène d’ouverture construite avec les pièces du logo', 'Des études de cas de nos projets clients', 'De petites démos en direct de ce que nous proposons', 'Un formulaire de contact utilisable au clavier'],
+    },
+    tools: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Framer Motion'],
+    link: 'https://trefellas.vercel.app/',
+    code: '',
+    pictures: pictures('trefellas'),
+  },
+  {
     slug: 'kri-liya',
     title: 'Kri Liya',
     line: {
-      en: 'Borrow a drill from a neighbour instead of buying one for a single hole.',
+      en: 'Rent a neighbour’s drill instead of buying one for a single hole.',
       fr: 'Louer la perceuse d’un voisin au lieu d’en acheter une pour un seul trou.',
     },
     kind: { en: 'Team project, six students', fr: 'Projet d’équipe, six étudiants' },

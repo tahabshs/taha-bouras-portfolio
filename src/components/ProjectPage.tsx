@@ -1,9 +1,10 @@
-import { useEffect, useRef, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { projects, type Project } from '../content/projects';
 import { archPath, measureArch } from '../lib/arch';
 import { doorColour } from '../lib/door-colours';
 import { t } from '../lib/i18n';
 import { projectImage } from '../lib/images';
+import { isImmersive } from '../lib/scroll';
 import { HidingCat } from './HidingCat';
 
 const room = { width: 100, jamb: 64, bulge: 0.1, point: 0.08 };
@@ -18,6 +19,37 @@ function EmptyRoom() {
         <path d={archPath(room, 50, roomTop)} />
       </svg>
       <HidingCat className="cat--room" />
+    </div>
+  );
+}
+
+/** A picture with several states, like the thing it shows. It moves on by itself until somebody clicks. */
+function Reel({ files, note, title }: { files: string[]; note: string; title: string }) {
+  const [current, setCurrent] = useState(0);
+  const [touched, setTouched] = useState(false);
+  const next = () => setCurrent((index) => (index + 1) % files.length);
+
+  useEffect(() => {
+    if (touched || !isImmersive()) return;
+    const timer = window.setInterval(next, 2600);
+    return () => window.clearInterval(timer);
+  });
+
+  return (
+    <div className="room__reel">
+      <p>{note}</p>
+      <button
+        type="button"
+        onClick={() => {
+          setTouched(true);
+          next();
+        }}
+        aria-label={`${title}. ${note}`}
+      >
+        {files.map((file, i) => (
+          <img key={file} className={i === current ? 'is-on' : ''} src={projectImage(file)} width="1440" height="900" alt="" loading="lazy" decoding="async" />
+        ))}
+      </button>
     </div>
   );
 }
@@ -115,6 +147,7 @@ export function ProjectPage({ project, onLeave, onNext, onClosed }: Props) {
               )}
             </header>
             <Pictures project={shown} />
+            {shown.reel && <Reel files={shown.reel.files} note={t(shown.reel.note)} title={shown.title} />}
             <div className="room__facts">
               <div>
                 <h3>{t({ en: 'What’s inside', fr: 'Ce qu’il y a dedans' })}</h3>

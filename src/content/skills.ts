@@ -16,11 +16,11 @@ const HERE: Text = { en: 'Also: the page you are on.', fr: 'Et aussi : la page q
 
 /** Fifteen white keys, C to C: what I write code with. */
 export const code: Skill[] = [
-  { name: 'HTML', projects: ['mirava', 'cleanmedi', 'trefellas', 'collabify', 'devtalk'], certificates: [], note: HERE },
-  { name: 'CSS', projects: ['mirava', 'cleanmedi', 'trefellas', 'collabify', 'devtalk'], certificates: [], note: HERE },
+  { name: 'HTML', projects: ['mirava', 'cleanmedi', 'collabify', 'devtalk'], certificates: [], note: HERE },
+  { name: 'CSS', projects: ['mirava', 'cleanmedi', 'collabify', 'devtalk'], certificates: [], note: HERE },
   { name: 'JavaScript', projects: ['mirava', 'cleanmedi', 'collabify'], certificates: ['javascript-introduction', 'javascript-getting-started'] },
-  { name: 'React', projects: ['mirava', 'trefellas', 'kri-liya'], certificates: [], note: HERE },
-  { name: 'Tailwind', projects: ['mirava', 'trefellas'], certificates: [] },
+  { name: 'React', projects: ['mirava', 'kri-liya'], certificates: [], note: HERE },
+  { name: 'Tailwind', projects: ['mirava'], certificates: [] },
   { name: 'Bootstrap', projects: [], certificates: [], note: { en: 'Used in Meet2Learn, a study-group site from 2025.', fr: 'Utilisé dans Meet2Learn, un site de groupes d’étude de 2025.' } },
   { name: 'PHP', projects: ['devtalk', 'kri-liya'], certificates: [] },
   { name: 'Laravel', projects: ['kri-liya'], certificates: [] },
@@ -38,13 +38,13 @@ export const FRONT = 6;
 
 /** Ten black keys, C sharp upwards: the tools around the code. */
 export const tools: Skill[] = [
-  { name: 'Git', projects: ['mirava', 'trefellas', 'kri-liya'], certificates: ['git-and-github'] },
-  { name: 'GitHub', projects: ['mirava', 'trefellas', 'kri-liya'], certificates: ['git-and-github'] },
+  { name: 'Git', projects: ['mirava', 'kri-liya'], certificates: ['git-and-github'] },
+  { name: 'GitHub', projects: ['mirava', 'kri-liya'], certificates: ['git-and-github'] },
   { name: 'Linux', projects: ['mirava'], certificates: [] },
-  { name: 'Postman', projects: [], certificates: [], note: { en: 'Self-taught. I ask the server questions, it answers in numbers.', fr: 'Appris seul. Je pose des questions au serveur, il répond en chiffres.' } },
+  { name: 'Postman', projects: [], certificates: [], note: { en: 'Self-taught. I ask the server questions, it answers in numbers.', fr: 'Appris tout seul. Je pose des questions au serveur, il répond en chiffres.' } },
   { name: 'VS Code', projects: [], certificates: [], note: { en: 'Where all of this gets typed.', fr: 'C’est là que tout ça s’écrit.' } },
-  { name: 'Figma', projects: [], certificates: [], note: { en: 'Self-taught. Moving a box here is cheaper than moving it in CSS.', fr: 'Appris seul. Déplacer une boîte ici coûte moins cher qu’en CSS.' } },
-  { name: 'Supabase', projects: [], certificates: [], note: { en: 'Self-taught. A database before the coffee gets cold.', fr: 'Appris seul. Une base de données avant que le café refroidisse.' } },
+  { name: 'Figma', projects: [], certificates: [], note: { en: 'Self-taught. Moving a box here is cheaper than moving it in CSS.', fr: 'Appris tout seul. Déplacer une boîte ici coûte moins cher qu’en CSS.' } },
+  { name: 'Supabase', projects: [], certificates: [], note: { en: 'Self-taught. A database before the coffee gets cold.', fr: 'Appris tout seul. Une base de données avant que le café refroidisse.' } },
   { name: 'REST APIs', projects: ['mirava', 'taha-ai'], certificates: [] },
   { name: 'UML', projects: [], certificates: [], note: { en: 'Boxes and arrows, before any code.', fr: 'Des boîtes et des flèches, avant le code.' } },
   { name: 'Jira', projects: ['kri-liya'], certificates: [] },
