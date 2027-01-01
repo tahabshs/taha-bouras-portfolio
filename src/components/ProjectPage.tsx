@@ -1,27 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { projects, type Project } from '../content/projects';
-import { archPath, measureArch } from '../lib/arch';
 import { doorColour } from '../lib/door-colours';
 import { t } from '../lib/i18n';
 import { projectImage } from '../lib/images';
 import { isImmersive } from '../lib/scroll';
-import { HidingCat } from './HidingCat';
 
-const room = { width: 100, jamb: 64, bulge: 0.1, point: 0.08 };
-const roomTop = measureArch(room).apex;
 const newTab = { target: '_blank', rel: 'noreferrer' };
-
-/** Nothing to photograph yet, so the cat is guarding the building site. */
-function EmptyRoom() {
-  return (
-    <div className="room__empty">
-      <svg viewBox={`-6 0 112 ${roomTop.toFixed(2)}`} aria-hidden="true">
-        <path d={archPath(room, 50, roomTop)} />
-      </svg>
-      <HidingCat className="cat--room" />
-    </div>
-  );
-}
 
 /** A picture with several states, like the thing it shows. It moves on by itself until somebody clicks. */
 function Reel({ files, note, title }: { files: string[]; note: string; title: string }) {
@@ -56,7 +40,6 @@ function Reel({ files, note, title }: { files: string[]; note: string; title: st
 
 function Pictures({ project }: { project: Project }) {
   const [wide, more, phone] = [project.pictures.wide, project.pictures.more, project.pictures.phone].map(projectImage);
-  if (!wide) return <EmptyRoom />;
   return (
     <div className={`room__pictures ${phone ? '' : 'room__pictures--single'}`}>
       <img className="room__wide" src={wide} width="1440" height="900" alt={t({ en: `${project.title} on a computer`, fr: `${project.title} sur ordinateur` })} decoding="async" />

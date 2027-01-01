@@ -37,9 +37,6 @@ interface Door {
   right: Group;
   hit: Mesh;
   open: number;
-  /** Work in progress: the door stays ajar and a cat looks out. */
-  ajar: boolean;
-  eyes?: Cat;
 }
 
 function paintSurround(inks: Inks, colour: boolean): Texture {
@@ -362,35 +359,26 @@ export default class Street implements StageScene {
       group.add(plant);
       this.castShadows(group);
 
-      const url = projectImage(project.pictures.door);
-      let eyes: Cat | undefined;
-      if (!url) {
-        eyes = new Cat();
-        eyes.group.position.set(-0.3, 0.3, -4.2);
-        eyes.group.scale.setScalar(1.15);
-        group.add(eyes.group);
-      } else {
-        const material = new MeshBasicMaterial({ color: palette.powder });
-        const hang = (texture: Texture) => {
-          texture.colorSpace = SRGBColorSpace;
-          texture.anisotropy = 8;
-          material.color.set('#ffffff');
-          material.map = texture;
-          material.needsUpdate = true;
-        };
-        // A picture that does not arrive leaves a plain wall behind its door.
-        this.pictures.push(loader.loadAsync(url).then(hang, () => undefined));
-        const picture = new Mesh(new PlaneGeometry(9.6, 12), material);
-        picture.position.set(0, 5.6, -5.4);
-        group.add(picture);
-      }
+      const material = new MeshBasicMaterial({ color: palette.powder });
+      const hang = (texture: Texture) => {
+        texture.colorSpace = SRGBColorSpace;
+        texture.anisotropy = 8;
+        material.color.set('#ffffff');
+        material.map = texture;
+        material.needsUpdate = true;
+      };
+      // A picture that does not arrive leaves a plain wall behind its door.
+      this.pictures.push(loader.loadAsync(projectImage(project.pictures.door)!).then(hang, () => undefined));
+      const picture = new Mesh(new PlaneGeometry(9.6, 12), material);
+      picture.position.set(0, 5.6, -5.4);
+      group.add(picture);
 
       const hit = new Mesh(new PlaneGeometry(DOOR.width, 10.8), new MeshBasicMaterial({ visible: false }));
       hit.position.set(0, 5.4, 0.4);
       hit.userData.door = i;
       group.add(hit);
       this.scene.add(group);
-      this.doors.push({ ...door, hit, open: 0, ajar: !url, eyes });
+      this.doors.push({ ...door, hit, open: 0 });
     });
     this.scene.add(...this.lamps);
   }
@@ -489,26 +477,16 @@ export default class Street implements StageScene {
 
     this.doors.forEach((door, i) => {
       const closeness = 1 - smooth(Math.abs(position - (i + 1)), 0.12, 0.62);
-      const hover = this.hovered === i ? 1 : 0;
-      const entered = i === this.entering ? this.inside : 0;
-      const goal = door.ajar ? closeness * 0.66 + hover * 0.16 + entered * 0.8 : closeness * 1.62;
-      door.open += (goal - door.open) * (1 - Math.exp(-delta * 3.2));
-      const creak = door.ajar ? Math.sin(time * 1.3) * 0.012 * closeness : 0;
-      door.left.rotation.y = door.open + creak;
-      door.right.rotation.y = -door.open * (door.ajar ? 0.35 + entered * 0.65 : 1);
-      if (door.eyes) {
-        door.eyes.group.visible = door.open > 0.03;
-        door.eyes.eyes.uGlow.value = 1.5;
-        door.eyes.eyes.uPupil.value = 0.75;
-        door.eyes.update(time + i * 1.7, this.look, smooth(door.open, 0.3, 0.55));
-      }
+      door.open += (closeness * 1.62 - door.open) * (1 - Math.exp(-delta * 3.2));
+      door.left.rotation.y = door.open;
+      door.right.rotation.y = -door.open;
     });
     // Neighbouring doors never share a lamp, so no light jumps while it is on.
     const before = Math.floor(position - 1);
     for (const i of [before, before + 1]) {
       const lamp = this.lamps[Math.abs(i % 2)];
       const door = this.doors[i];
-      lamp.intensity = !door || door.ajar ? 0 : 60 * Math.min(1, door.open);
+      lamp.intensity = !door ? 0 : 60 * Math.min(1, door.open);
       if (door) lamp.position.set(doorX(i), 5, -3.6);
     }
     Cat.rim.value.setRGB(0.12, 0.05, 0.02);

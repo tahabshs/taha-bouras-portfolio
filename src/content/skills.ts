@@ -13,22 +13,23 @@ export interface Skill {
 }
 
 const HERE: Text = { en: 'Also: the page you are on.', fr: 'Et aussi : la page que vous regardez.' };
+const SCHOOL: Text = { en: 'Used in a team project at school.', fr: 'Utilisé dans un projet d’équipe à l’école.' };
 
 /** Fifteen white keys, C to C: what I write code with. */
 export const code: Skill[] = [
-  { name: 'HTML', projects: ['mirava', 'cleanmedi', 'collabify', 'devtalk'], certificates: [], note: HERE },
-  { name: 'CSS', projects: ['mirava', 'cleanmedi', 'collabify', 'devtalk'], certificates: [], note: HERE },
-  { name: 'JavaScript', projects: ['mirava', 'cleanmedi', 'collabify'], certificates: ['javascript-introduction', 'javascript-getting-started'] },
-  { name: 'React', projects: ['mirava', 'kri-liya'], certificates: [], note: HERE },
+  { name: 'HTML', projects: ['mirava', 'collabify', 'devtalk'], certificates: [], note: HERE },
+  { name: 'CSS', projects: ['mirava', 'collabify', 'devtalk'], certificates: [], note: HERE },
+  { name: 'JavaScript', projects: ['mirava', 'collabify'], certificates: ['javascript-introduction', 'javascript-getting-started'] },
+  { name: 'React', projects: ['mirava'], certificates: [], note: HERE },
   { name: 'Tailwind', projects: ['mirava'], certificates: [] },
   { name: 'Bootstrap', projects: [], certificates: [], note: { en: 'Used in Meet2Learn, a study-group site from 2025.', fr: 'Utilisé dans Meet2Learn, un site de groupes d’étude de 2025.' } },
-  { name: 'PHP', projects: ['devtalk', 'kri-liya'], certificates: [] },
-  { name: 'Laravel', projects: ['kri-liya'], certificates: [] },
+  { name: 'PHP', projects: ['devtalk'], certificates: [] },
+  { name: 'Laravel', projects: [], certificates: [], note: SCHOOL },
   { name: 'Node.js', projects: ['mirava'], certificates: ['nodejs-language-fundamentals'] },
   { name: 'Python', projects: ['taha-ai'], certificates: ['intro-to-python', 'customer-analytics-in-python', 'data-cleaning-with-pandas', 'data-ingestion-with-pandas'] },
   { name: 'MySQL', projects: ['devtalk'], certificates: ['sql'] },
   { name: 'PostgreSQL', projects: [], certificates: ['sql'] },
-  { name: 'MongoDB', projects: ['kri-liya'], certificates: [] },
+  { name: 'MongoDB', projects: [], certificates: [], note: SCHOOL },
   { name: 'AI', nameFr: 'IA', projects: ['taha-ai'], certificates: ['intro-to-ai', 'intro-to-nlp-for-ai', 'machine-learning-process', 'ai-at-work'] },
   { name: 'Security', nameFr: 'Sécurité', projects: ['devtalk', 'mirava'], certificates: ['introduction-to-ethical-hacking'] },
 ];
@@ -38,8 +39,8 @@ export const FRONT = 6;
 
 /** Ten black keys, C sharp upwards: the tools around the code. */
 export const tools: Skill[] = [
-  { name: 'Git', projects: ['mirava', 'kri-liya'], certificates: ['git-and-github'] },
-  { name: 'GitHub', projects: ['mirava', 'kri-liya'], certificates: ['git-and-github'] },
+  { name: 'Git', projects: ['mirava'], certificates: ['git-and-github'] },
+  { name: 'GitHub', projects: ['mirava'], certificates: ['git-and-github'] },
   { name: 'Linux', projects: ['mirava'], certificates: [] },
   { name: 'Postman', projects: [], certificates: [], note: { en: 'Self-taught. I ask the server questions, it answers in numbers.', fr: 'Appris tout seul. Je pose des questions au serveur, il répond en chiffres.' } },
   { name: 'VS Code', projects: [], certificates: [], note: { en: 'Where all of this gets typed.', fr: 'C’est là que tout ça s’écrit.' } },
@@ -47,7 +48,7 @@ export const tools: Skill[] = [
   { name: 'Supabase', projects: [], certificates: [], note: { en: 'Self-taught. A database before the coffee gets cold.', fr: 'Appris tout seul. Une base de données avant que le café refroidisse.' } },
   { name: 'REST APIs', projects: ['mirava', 'taha-ai'], certificates: [] },
   { name: 'UML', projects: [], certificates: [], note: { en: 'Boxes and arrows, before any code.', fr: 'Des boîtes et des flèches, avant le code.' } },
-  { name: 'Jira', projects: ['kri-liya'], certificates: [] },
+  { name: 'Jira', projects: [], certificates: [], note: SCHOOL },
 ];
 
 /** White keys first, then black. The piano and the page both use this order. */

@@ -17,8 +17,8 @@ export interface Project {
   link: string;
   /** Public source code, or ''. */
   code: string;
-  /** Files in /src/assets/images/projects. `door` hangs behind the door; without it the door stays ajar. */
-  pictures: { door?: string; wide?: string; more?: string; phone?: string };
+  /** Files in /src/assets/images/projects. `door` hangs behind the door. */
+  pictures: { door: string; wide: string; more?: string; phone?: string };
   /** A picture that changes when you click it, and the line above it. */
   reel?: { files: string[]; note: Text };
 }
@@ -57,28 +57,6 @@ export const projects: Project[] = [
       files: ['mirava-mid-length.webp', 'mirava-shortboard.webp', 'mirava-longboard.webp'],
       note: { en: 'Click the board to try the next one.', fr: 'Cliquez sur la planche pour essayer la suivante.' },
     },
-  },
-  {
-    slug: 'cleanmedi',
-    title: 'CleanMedi Services',
-    line: {
-      en: 'A cleaning company in the south of France. My first client abroad.',
-      fr: 'Une entreprise de nettoyage du sud de la France. Mon premier client à l’étranger.',
-    },
-    kind: { en: 'Freelance, client in France', fr: 'Freelance, client en France' },
-    year: '2026',
-    about: {
-      en: 'CleanMedi cleans building sites, offices, Airbnb flats and residences around Toulon and Marseille. The site says what they do and gets you to a free quote before you lose interest.',
-      fr: 'CleanMedi nettoie chantiers, bureaux, logements Airbnb et copropriétés autour de Toulon et de Marseille. Le site dit ce qu’ils font et vous mène au devis gratuit avant que vous ne changiez d’avis.',
-    },
-    did: {
-      en: ['Everything: structure, design and code', 'Layouts made for phones first', 'Phone, e-mail and quote always one tap away'],
-      fr: ['Tout : la structure, le design et le code', 'Des mises en page pensées d’abord pour mobile', 'Téléphone, e-mail et devis toujours à portée de pouce'],
-    },
-    tools: ['HTML', 'CSS', 'JavaScript'],
-    link: 'https://cleanmediservices.netlify.app/',
-    code: '',
-    pictures: pictures('cleanmedi'),
   },
   {
     slug: 'collabify',
@@ -170,31 +148,8 @@ export const projects: Project[] = [
     code: '',
     pictures: pictures('trefellas'),
   },
-  {
-    slug: 'kri-liya',
-    title: 'Kri Liya',
-    line: {
-      en: 'Rent a neighbour’s drill instead of buying one for a single hole.',
-      fr: 'Louer la perceuse d’un voisin au lieu d’en acheter une pour un seul trou.',
-    },
-    kind: { en: 'Team project, six students', fr: 'Projet d’équipe, six étudiants' },
-    year: '2026',
-    status: { en: 'In progress, please do not feed the cat', fr: 'En cours, merci de ne pas nourrir le chat' },
-    about: {
-      en: 'A platform for renting and lending everyday objects between people. We are building it as a team, with Scrum, four one-week sprints and a Jira board.',
-      fr: 'Une plateforme pour louer et prêter des objets du quotidien entre particuliers. Nous la construisons en équipe, avec Scrum, quatre sprints d’une semaine et un tableau Jira.',
-    },
-    did: {
-      en: ['Planned: listings, search and filters', 'Planned: rental requests that never overlap', 'Planned: a dashboard for owners and renters'],
-      fr: ['Prévu : annonces, recherche et filtres', 'Prévu : des demandes de location qui ne se chevauchent jamais', 'Prévu : un tableau de bord pour propriétaires et locataires'],
-    },
-    tools: ['React', 'Laravel', 'MongoDB', 'Jira'],
-    link: '',
-    code: 'https://github.com/tahabshs/kri-liya',
-    pictures: {},
-  },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((project) => project.slug === slug);
 /** The part of a title that fits in a sentence: "Mirava", not "Mirava Surfhouse". */
-export const shortTitle = ({ title }: Project) => title.replace(/ (Surfhouse|Services)$/, '');
+export const shortTitle = ({ title }: Project) => title.replace(/ Surfhouse$/, '');

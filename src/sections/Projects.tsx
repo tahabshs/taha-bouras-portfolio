@@ -30,16 +30,16 @@ function Sign({ project, number, isHere, onFocus, onEnter }: SignProps) {
     onEnter();
   };
   return (
-    <article className={`sign ${isHere ? 'is-here' : ''} ${picture ? '' : 'sign--ajar'}`} onFocus={onFocus}>
+    <article className={`sign ${isHere ? 'is-here' : ''}`} onFocus={onFocus}>
       <p className="sign__number" aria-hidden="true">{number}</p>
       <h3>{title}</h3>
       {/* Only the simple page shows this picture; in the street it hangs behind the door. */}
-      {picture && <img className="sign__picture" src={picture} width="900" height="1125" alt="" loading="lazy" />}
+      <img className="sign__picture" src={picture} width="900" height="1125" alt="" loading="lazy" />
       <p>{t(line)}</p>
       <p className="sign__tools">{[...tools.slice(0, 4), year].join(', ')}</p>
       <p className="sign__links">
         <a className="button" href={addressOf(slug)} onClick={enter} data-magnetic>
-          {picture ? t({ en: 'Step inside', fr: 'Entrer' }) : t({ en: 'Peek inside', fr: 'Jeter un œil' })}
+          {t({ en: 'Step inside', fr: 'Entrer' })}
           <span className="sr-only">: {title}</span>
         </a>
         {link && <a className="link" href={link} target="_blank" rel="noreferrer">{t({ en: 'Live site', fr: 'Site en ligne' })}</a>}

@@ -51,9 +51,6 @@
   align-items: center;
   gap: 12px 24px;
 }
-.sign--ajar {
-  --enamel: #17454f;
-}
 
 .immersive .sign {
   position: absolute;
