@@ -8,9 +8,9 @@ import { Wordmark } from './Wordmark';
 /** `from` is where a chapter begins, when that is before the place its link goes to. */
 const links: Array<{ id: string; from?: string; label: Text }> = [
   { id: 'about', label: { en: 'About', fr: 'À propos' } },
-  { id: 'skills', label: { en: 'Skills', fr: 'Compétences' } },
   { id: 'projects', label: { en: 'Projects', fr: 'Projets' } },
   { id: 'certificates', label: { en: 'Certificates', fr: 'Certificats' } },
+  { id: 'skills', label: { en: 'Skills', fr: 'Compétences' } },
   { id: 'guitar', label: { en: 'Guitar', fr: 'Guitare' } },
   { id: 'library', label: { en: 'Library', fr: 'Bibliothèque' } },
   { id: 'contact', from: 'internship', label: { en: 'Contact', fr: 'Contact' } },

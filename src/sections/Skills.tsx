@@ -131,7 +131,7 @@ export function Skills() {
 
   return (
     <section id="skills" className={`skills zone is-${part}`} data-scene="piano">
-      <ArchGate wall="var(--powder)" stones={['var(--clay-light)', 'var(--zellige)']} title={t({ en: 'Skills', fr: 'Compétences' })} titleColour="var(--ink)" tone={['light', 'dark']} />
+      <ArchGate wall="var(--zellige)" stones={['var(--saffron)', 'var(--clay)']} title={t({ en: 'Skills', fr: 'Compétences' })} titleColour="var(--saffron)" tone={['dark', 'dark']} />
       <div ref={walk} className="skills__walk" data-walk data-tone="dark" data-plate="rgb(6 32 31 / 0.6)">
         <div className="view" onPointerMove={onPoint} onPointerDown={onPress}>
           <header className="skills__intro">

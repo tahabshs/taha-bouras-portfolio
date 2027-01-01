@@ -157,7 +157,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="projects zone" data-scene="street">
-      <ArchGate wall="var(--chalk)" stones={['var(--saffron)', 'var(--zellige)']} title={t({ en: 'This way', fr: 'Par ici' })} titleColour="var(--clay-dark)" tone={['light', 'light']} />
+      <ArchGate wall="var(--powder)" stones={['var(--clay-light)', 'var(--zellige)']} title={t({ en: 'This way', fr: 'Par ici' })} titleColour="var(--clay-dark)" tone={['light', 'light']} />
       <div ref={walk} className="projects__walk" data-walk data-tone="light" data-plate="rgb(232 120 80 / 0.86)" style={{ '--doors': projects.length } as CSSProperties}>
         <div className="view" onPointerMove={onPoint} onClick={onClick}>
           <h2 className="projects__title">{t({ en: 'Projects', fr: 'Projets' })}</h2>

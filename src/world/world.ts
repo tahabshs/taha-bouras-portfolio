@@ -52,7 +52,7 @@ export class World {
   loadRest(delay: number): Promise<void> {
     this.loading ??= (async () => {
       await Promise.all([document.fonts.load('40px "Dela Gothic One"'), whenIdle(delay)]);
-      const waiting: LateScene[] = ['piano', 'street', 'guitar', 'library'];
+      const waiting: LateScene[] = ['street', 'piano', 'guitar', 'library'];
       while (waiting.length > 0) {
         // Whoever jumped ahead gets the scene they are looking at first.
         const wanted = Math.max(0, waiting.findIndex((id) => id === this.current));

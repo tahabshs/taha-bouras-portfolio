@@ -2,7 +2,7 @@
 
 ![Four Moroccan gates that spell TAHA under a full moon, with a black cat on the third one](public/og.jpg)
 
-A walk from midnight to sunrise through a small Moroccan city. The skills are a piano you can play, the projects are seven doors you can walk through, the hobbies are six guitar strings, and the books stand on a shelf you can take them from. In English and French.
+A walk from midnight to sunrise through a small Moroccan city. The projects are five doors you can walk through, the skills are a piano you can play, the hobbies are six guitar strings, and the books stand on a shelf you can take them from. In English and French.
 
 Built with React, TypeScript, Three.js, GSAP and Lenis. Every 3D model, texture and sound is made in code.
 
@@ -28,7 +28,6 @@ All the words are in `src/content`. Most texts come in pairs, `en` and `fr`: cha
 | --- | --- |
 | `site.ts` | name, email, phone, links, CV, internship, EmailJS keys |
 | `about.ts` | the paragraph about me and the path so far |
-| `curious.ts` | the questions the ball of yarn visits |
 | `skills.ts` | 15 white keys (skills) and 10 black keys (tools), and where each one was used |
 | `projects.ts` | one entry per door |
 | `certificates.ts` | the certificates and their PDFs |
@@ -37,7 +36,7 @@ All the words are in `src/content`. Most texts come in pairs, `en` and `fr`: cha
 | `books.ts` | the library: every book, its cover and what is said about it |
 
 - **Internship:** the sentence about the length and the dates is `internship.dates` in `site.ts`. When you have found one, set `open: false` and every mention disappears.
-- **New project:** add an entry to `projects.ts` and its pictures to `src/assets/images/projects`. Without a `door` picture the door stays ajar.
+- **New project:** add an entry to `projects.ts` and its pictures to `src/assets/images/projects`. Every project needs at least `door` and `wide`.
 - **New certificate:** put the PDF in `public/certificates`, a picture of it in `src/assets/images/certificates`, and add an entry to `certificates.ts`. An entry without a `date` shows a sealed envelope: earned, but the paper has not arrived. When it does, add the files and the `date`.
 - **Another song:** in `evening.ts`, change `song.title` and `song.video`, the part after `v=` in a YouTube address. Only use official uploads that may be played on other sites.
 - **Finished a book:** in `books.ts`, change its `shelf` from `next` to `read`.

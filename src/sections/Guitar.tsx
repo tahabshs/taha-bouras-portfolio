@@ -168,7 +168,7 @@ export function Guitar() {
 
   return (
     <section id="guitar" className={`guitar zone is-${part}`} data-scene="guitar">
-      <ArchGate wall="var(--zellige)" stones={['var(--saffron)', 'var(--clay)']} title={t({ en: 'After the code', fr: 'Après le code' })} titleColour="var(--saffron)" tone={['dark', 'dark']} />
+      <ArchGate wall="var(--powder)" stones={['var(--clay-light)', 'var(--zellige)']} title={t({ en: 'After the code', fr: 'Après le code' })} titleColour="var(--ink)" tone={['light', 'dark']} />
       <div ref={walk} className="guitar__walk" data-walk data-tone="dark" data-plate="rgb(6 32 31 / 0.6)">
         <div className="view" onPointerMove={onMove} onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onLeave}>
           <header className="guitar__intro">

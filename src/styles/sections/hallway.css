@@ -1,0 +1,28 @@
+.hallway {
+  --edge: var(--powder);
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 4svh;
+  min-height: 112svh;
+  padding: 10svh var(--gutter) 4svh;
+  background: var(--powder);
+  color: var(--ink);
+}
+.hallway h2 {
+  max-width: 9em;
+  font-size: min(10.5vw, 21svh);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.hallway p {
+  max-width: 24em;
+  margin-left: auto;
+  font-size: var(--text-lead);
+}
+@media (max-width: 700px) {
+  .hallway h2 {
+    font-size: 15vw;
+  }
+}

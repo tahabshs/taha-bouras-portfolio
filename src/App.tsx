@@ -8,9 +8,9 @@ import { handleAnchorClicks, ScrollTrigger, startSmoothScroll } from './lib/scro
 import { About } from './sections/About';
 import { Certificates } from './sections/Certificates';
 import { Contact } from './sections/Contact';
-import { Curious } from './sections/Curious';
 import { Evening } from './sections/Evening';
 import { Guitar } from './sections/Guitar';
+import { Hallway } from './sections/Hallway';
 import { Hero } from './sections/Hero';
 import { Internship } from './sections/Internship';
 import { Library } from './sections/Library';
@@ -31,10 +31,10 @@ export function App() {
       <main>
         <Hero />
         <About />
-        <Skills />
-        <Curious />
         <Projects />
         <Certificates />
+        <Skills />
+        <Hallway />
         <Guitar />
         <Evening />
         <Library />
